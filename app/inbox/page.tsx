@@ -1,8 +1,10 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Send, Phone, Bot, ArrowRight } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
+import { useMe } from "@/lib/auth";
+import { useSpaceRealtime } from "@/lib/realtime";
 import { toChatMessage, type ChatMessage } from "@/lib/models";
 import { AnimateIn } from "@/components/Animations";
 import { ProductNav } from "@/components/ProductNav";
@@ -19,6 +21,8 @@ export default function InboxPage() {
 }
 
 function InboxInner() {
+  const router = useRouter();
+  const { user } = useMe();
   const search = useSearchParams();
   const [slug, setSlug] = useState(search.get("space") ?? "");
   const [rooms, setRooms] = useState<Array<{ slug: string; name: string }>>([]);
@@ -31,6 +35,24 @@ function InboxInner() {
   const [calls, setCalls] = useState<Array<{ id: string; title: string; status: string }>>([]);
   const [callTitle, setCallTitle] = useState("");
   const [dmRequests, setDmRequests] = useState<Array<{ id: string; senderUserId: string; body: string; status: string }>>([]);
+
+  // This page loads chat, calls and DM requests with direct API calls in effects
+  // (no TanStack Query keys to invalidate), so a realtime event refreshes the
+  // route and refetches those same resources. Signed-out users pass null.
+  useSpaceRealtime(user && slug ? slug : null, (event) => {
+    const type =
+      event && typeof event === "object" && "type" in event
+        ? String((event as { type: unknown }).type ?? "")
+        : "";
+    if (type === "realtime.connected" || type === "realtime.error") return;
+    const relevant = ["conversation.message_created", "notification.created", "call.changed", "space.activity"];
+    if (type && !relevant.includes(type)) return;
+    router.refresh();
+    if (!slug) return;
+    api.chat.history(slug).then(({ items }) => setMessages(items.map((m) => toChatMessage(m)))).catch(() => {});
+    api.calls.list(slug).then(({ items }) => setCalls(items)).catch(() => {});
+    api.chat.dmRequests().then(({ items }) => setDmRequests(items)).catch(() => {});
+  });
 
   useEffect(() => {
     if (!slug) return;
@@ -126,13 +148,13 @@ function InboxInner() {
               <div className="panel">
                 <div className="panel-header">
                   <div>
-                    <div className="panel-title">{slug ? `${slug} — shared room` : "Shared room"}</div>
+                    <div className="panel-title">{slug ? `${slug}: shared room` : "Shared room"}</div>
                     <div className="mono-xs mt-8">Space chat + DMs</div>
                   </div>
                 </div>
 
                 {!slug ? (
-                  <EmptyState title="Pick a room to start" hint="Choose one of your Spaces above — chat, calls, and assist load together." />
+                  <EmptyState title="Pick a room to start" hint="Choose one of your Spaces above: chat, calls, and assist load together." />
                 ) : (
                   <>
                     <div className="scroll-area mb-16">

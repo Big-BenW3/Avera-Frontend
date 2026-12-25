@@ -44,7 +44,7 @@ export default function ProfilePage() {
     try {
       const { user: updated } = await api.auth.updateProfile({
         displayName: displayName.trim(),
-        // Only send bio/skills when the user touched them — the /me payload
+        // Only send bio/skills when the user touched them: the /me payload
         // does not include them, so a blank field must not wipe stored values.
         ...(touchedBio ? { bio: bio || null } : {}),
         ...(touchedSkills ? { skills: skills.split(",").map((s) => s.trim()).filter(Boolean) } : {}),

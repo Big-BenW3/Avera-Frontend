@@ -17,7 +17,7 @@ const TYPE_LABEL: Record<ApiSpace["type"], string> = {
 /**
  * Real public Spaces straight from the API.
  *
- * This replaces a hardcoded array of three invented testimonials — fabricated
+ * This replaces a hardcoded array of three invented testimonials: fabricated
  * quotes attributed to invented people, which is the single most common tell of
  * an AI-built landing page. Real Spaces are better marketing anyway: they are
  * proof by artifact, and they update themselves.
@@ -49,7 +49,7 @@ export default function OpenSpaces() {
     );
   }
 
-  // Nothing public yet — show the section heading and nothing else. No fake cards.
+  // Nothing public yet: show the section heading and nothing else. No fake cards.
   if (spaces.length === 0) return null;
 
   return (

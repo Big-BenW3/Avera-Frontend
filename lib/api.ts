@@ -3,7 +3,7 @@ import { sanitizePayload } from "./validate";
 import type {
   Announcement, ApiActivity, ApiAiRun, ApiCall, ApiConversation, ApiIdea, ApiIdeaComment,
   ApiMessage, ApiNotification, ApiOffer, ApiPlanningNote, ApiRoadmapItem, ApiSpace, ApiSpaceMember,
-  ApiTask, ApiUser, AuthResponse, Person,
+  ApiTask, ApiUser, AuthResponse, GithubConnection, Person, RepoFile, RepoTreeItem,
 } from "./models";
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:4000").replace(/\/$/, "");
@@ -24,7 +24,8 @@ function cleanBody(body: RequestInit["body"]): RequestInit["body"] {
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     ...init,
-    body: cleanBody(init.body),
+    // Code file saves must keep exact bytes: the generic cleaner trims and truncates strings.
+    body: path.endsWith("/code/file") && init.method === "PUT" ? init.body : cleanBody(init.body),
     credentials: "include",
     headers: { "Content-Type": "application/json", ...init.headers },
   });
@@ -189,6 +190,34 @@ export const api = {
     designLinks: (slug: string) => request<{ items: Array<{ id: string; url: string; title: string }> }>(`/api/v1/spaces/${encodeURIComponent(slug)}/design-links`),
     addDesignLink: (slug: string, input: { externalFileId: string; url: string; title: string }) =>
       request(`/api/v1/spaces/${encodeURIComponent(slug)}/design-links`, { method: "POST", body: JSON.stringify(input) }),
+    githubConnect: async (slug: string, input: { repoUrl: string; branch?: string; token?: string }) => {
+      const data = await request<{ connection: GithubConnection } | GithubConnection>(
+        `/api/v1/spaces/${encodeURIComponent(slug)}/integrations/github/connect`,
+        { method: "POST", body: JSON.stringify(input) },
+      );
+      return { connection: (data as { connection?: GithubConnection }).connection ?? (data as GithubConnection) };
+    },
+    githubConnection: (slug: string) =>
+      request<{ connection: GithubConnection | null }>(`/api/v1/spaces/${encodeURIComponent(slug)}/integrations/github`),
+    githubDisconnect: (slug: string) =>
+      request<{ deleted: boolean }>(`/api/v1/spaces/${encodeURIComponent(slug)}/integrations/github`, { method: "DELETE" }),
+    codeTree: async (slug: string, input: { path?: string; ref?: string } = {}) => {
+      const data = await request<{ items: RepoTreeItem[] } | RepoTreeItem[]>(
+        `/api/v1/spaces/${encodeURIComponent(slug)}/code/tree${q({ path: input.path, ref: input.ref })}`,
+      );
+      return { items: Array.isArray(data) ? data : data.items ?? [] };
+    },
+    codeFile: async (slug: string, input: { path: string; ref?: string }) => {
+      const data = await request<{ file: RepoFile } | RepoFile>(
+        `/api/v1/spaces/${encodeURIComponent(slug)}/code/file${q({ path: input.path, ref: input.ref })}`,
+      );
+      return { file: (data as { file?: RepoFile }).file ?? (data as RepoFile) };
+    },
+    saveCodeFile: (slug: string, input: { path: string; content: string; message: string; branch?: string; sha?: string }) =>
+      request<{ path: string; commit: { sha: string | null; url: string | null } }>(
+        `/api/v1/spaces/${encodeURIComponent(slug)}/code/file`,
+        { method: "PUT", body: JSON.stringify(input) },
+      ),
   },
   users: {
     directory: (term?: string) => request<{ items: Person[] }>(`/api/v1/people${q({ q: term })}`),

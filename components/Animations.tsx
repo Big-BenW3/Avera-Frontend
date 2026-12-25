@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { dur, ease } from "@/lib/motion";
 
 /**
- * Entrance animation. Fade + rise only — no tilt, no rotate, no 3D.
+ * Entrance animation. Fade + rise only: no tilt, no rotate, no 3D.
  * Respects prefers-reduced-motion by rendering the content fully visible,
  * instantly, with no motion at all (not just a shorter one).
  */

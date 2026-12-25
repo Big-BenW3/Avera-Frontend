@@ -1,4 +1,4 @@
-// Shared Framer Motion tokens — single source so every animated component
+// Shared Framer Motion tokens: single source so every animated component
 // in the app moves with the same physics. Values mirror the CSS tokens in
 // app/globals.css (--ease-out, --dur-fast/base/slow) so JS and CSS motion
 // never disagree.
@@ -10,7 +10,7 @@ export const spring = {
   magnetic: { type: "spring", stiffness: 150, damping: 15, mass: 0.6 } as const, // cursor-follow, decorative only
 };
 
-// Matches --ease-out / --ease-in-out in globals.css — do not diverge.
+// Matches --ease-out / --ease-in-out in globals.css: do not diverge.
 export const ease = {
   out: [0.16, 1, 0.3, 1] as const, // entrances, exits
   inOut: [0.65, 0, 0.35, 1] as const, // on-screen movement
@@ -36,7 +36,7 @@ export const staggerItem = {
   },
 };
 
-// Never animate from scale(0) — nothing in the real world appears from nothing.
+// Never animate from scale(0): nothing in the real world appears from nothing.
 export const popIn = {
   hidden: { opacity: 0, scale: 0.96 },
   show: { opacity: 1, scale: 1, transition: { duration: dur.base, ease: ease.out } },

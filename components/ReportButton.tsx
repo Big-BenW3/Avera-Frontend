@@ -34,7 +34,7 @@ export function ReportButton({ entityType, entityId, label = "Report" }: { entit
       {open ? (
         <Modal title={`Report ${entityType}`} onClose={() => setOpen(false)}>
           {done ? (
-            <p>Thanks — our moderators will review this.</p>
+            <p>Thanks: our moderators will review this.</p>
           ) : (
             <>
               <label>Reason

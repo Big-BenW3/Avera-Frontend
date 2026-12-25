@@ -8,20 +8,15 @@ export function AveraLogo({ center = false, size = 18 }: { center?: boolean; siz
     <div className={`avera-logo${center ? " avera-logo-center" : ""}`}>
       <span className="avera-mark" aria-hidden="true">
         <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="av-g" x1="3" y1="29" x2="29" y2="3" gradientUnits="userSpaceOnUse">
-              <stop stopColor="#10B981" />
-              <stop offset="0.5" stopColor="#06B6D4" />
-              <stop offset="1" stopColor="#6366F1" />
-            </linearGradient>
-          </defs>
-          {/* Outer A — filled with gradient */}
-          <path d="M16 3L3 28H9.8L16 16L22.2 28H29L16 3Z" fill="url(#av-g)" />
-          {/* Inner cutout — punches hole for depth */}
-          <path d="M16 15L13 22H19L16 15Z" fill="var(--canvas)" />
+          {/* HouseMark: roof line over a hearth dot, drawn in the tile color */}
+          <path d="M5 16L16 6L27 16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M9 21.5V26h14v-4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" />
+          <circle cx="16" cy="19.5" r="2.4" fill="currentColor" />
         </svg>
       </span>
-      <span className="avera-word">AVERA</span>
+      <span className="avera-word">
+        Avera<span className="avera-dot">.</span>
+      </span>
     </div>
   );
 }
@@ -75,7 +70,7 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
       {footer}
       <div className="auth-trust">
         <span>Sessions are protected with httpOnly cookies.</span>{" "}
-        <Link href="/privacy">Privacy Policy</Link>
+        <Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms</Link>
       </div>
     </>
   );

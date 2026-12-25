@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   LayoutDashboard, Layers, ClipboardList, Braces, Palette, MessageCircle, Users, Activity,
-  Plus, Check, Code2, StickyNote,
+  Plus, Check, ChevronLeft, ChevronRight, StickyNote,
 } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import type { ApiRoadmapItem, ApiSpaceMember, Space, Task } from "@/lib/models";
@@ -12,6 +12,7 @@ import { AnimateIn } from "@/components/Animations";
 import { ProductNav } from "@/components/ProductNav";
 import { EmptyState, FieldError, Modal } from "@/components/Modal";
 import { toast } from "@/components/Toast";
+import { CodeWorkspace } from "@/components/CodeWorkspace";
 import { isHttpUrl } from "@/lib/validate";
 
 const NOTE_COLORS: Record<string, string> = { yellow: "#eab308", blue: "#60a5fa", red: "var(--danger)", green: "var(--terracotta)" };
@@ -71,16 +72,22 @@ export default function SpaceWorkspacePage() {
   async function addTask(title = "A new useful step") {
     try {
       const { task } = await api.tasks.create(slug, { title, area: "Product", priority: "medium" });
-      setTasks([toTask(task), ...tasks]);
-    } catch {}
+      setTasks((prev) => [toTask(task), ...prev]);
+    } catch (e) {
+      toast(e instanceof ApiError ? e.message : "Could not add this task.", "error");
+    }
   }
 
   async function moveTask(task: Task, status: Task["status"]) {
-    setTasks(tasks.map((t) => (t.id === task.id ? { ...t, status } : t)));
+    const previousStatus = task.status;
+    setTasks((prev) => prev.map((t) => (t.id === task.id ? { ...t, status } : t)));
     try {
       const serverStatus = status === "doing" ? "in_progress" : (status as "todo" | "done");
       await api.tasks.update(task.id, { status: serverStatus });
-    } catch {}
+    } catch (e) {
+      setTasks((prev) => prev.map((t) => (t.id === task.id ? { ...t, status: previousStatus } : t)));
+      toast(e instanceof ApiError ? e.message : "Could not move this task.", "error");
+    }
   }
 
   if (loading) {
@@ -366,8 +373,26 @@ function Tasks({ slug, tasks, setTasks, addTask, moveTask }: { slug: string; tas
                 <div className="mono-md mb-8">{task.title}</div>
                 <div className="muted-xs">{taskMeta(task)}</div>
                 <div className="row-8 mt-16">
-                  {status !== "todo" ? <button className="btn btn-ghost btn-sm" onClick={(e) => { e.stopPropagation(); moveTask(task, status === "doing" ? "todo" : "doing"); }}>←</button> : null}
-                  {status !== "done" ? <button className="btn btn-ghost btn-sm" onClick={(e) => { e.stopPropagation(); moveTask(task, status === "todo" ? "doing" : "done"); }}>→</button> : null}
+                  {status !== "todo" ? (
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      aria-label={status === "doing" ? "Move back to Backlog" : "Move back to In Progress"}
+                      onClick={(e) => { e.stopPropagation(); moveTask(task, status === "doing" ? "todo" : "doing"); }}
+                    >
+                      <ChevronLeft size={14} />
+                    </button>
+                  ) : null}
+                  {status !== "done" ? (
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      aria-label={status === "todo" ? "Move to In Progress" : "Move to Shipped"}
+                      onClick={(e) => { e.stopPropagation(); moveTask(task, status === "todo" ? "doing" : "done"); }}
+                    >
+                      <ChevronRight size={14} />
+                    </button>
+                  ) : null}
                 </div>
               </div>
             ))}
@@ -383,7 +408,7 @@ function Tasks({ slug, tasks, setTasks, addTask, moveTask }: { slug: string; tas
             <button className="btn btn-primary" onClick={() => {
               if (!comment.trim()) return;
               api.tasks.comment(selected.id, comment.trim()).then(({ comment: c }) => {
-                setComments([...comments, c]);
+                setComments((prev) => [...prev, c]);
                 setComment("");
               }).catch(() => {});
             }}>Send</button>
@@ -464,64 +489,22 @@ function Planning({ slug }: { slug: string }) {
 }
 
 function Build({ slug }: { slug: string }) {
-  const [items, setItems] = useState<unknown[]>([]);
-  const [repoUrl, setRepoUrl] = useState("");
-  const [status, setStatus] = useState<string | null>(null);
-
-  useEffect(() => {
-    api.integrations.list(slug).then(({ items }) => setItems(items)).catch(() => {});
-  }, [slug]);
-
-  function handleConnectRepo() {
-    const url = repoUrl.trim();
-    if (!url) return;
-    if (!isHttpUrl(url)) {
-      setStatus("Enter a full link that starts with https://");
-      return;
-    }
-    // There is no repository-link endpoint yet, so be honest that this is not persisted.
-    setStatus("Got it. Repository syncing is not connected yet, so this link was not saved.");
-    setRepoUrl("");
-  }
-
   return (
     <AnimateIn>
-      <div className="workspace-build-grid">
-        <div className="panel">
-          <div className="eyebrow-muted-tight mb-12">SOURCE & REPOSITORIES</div>
-          <h2 className="mono-xl mb-12">Connect Git repository and build pipeline.</h2>
+      <div className="stack stack-16">
+        <CodeWorkspace slug={slug} />
+        <div className="panel panel-spaced-sm">
+          <div className="eyebrow-muted-tight mb-12">How this works</div>
+          <h2 className="mono-xl mb-12">Browse, edit, and commit without leaving Avera.</h2>
           <p className="muted-body mb-16">
-            Link your GitHub, GitLab, or Git repository to track PRs, commit activity, and deployments.
+            Connect a GitHub repository with a fine-grained token that has Contents read and write access for
+            that repository. Avera stores the token encrypted on the server and never shows it again.
           </p>
-          <div className="row-8 mb-12">
-            <input
-              className="input"
-              style={{ flex: 1 }}
-              placeholder="https://github.com/org/repo"
-              value={repoUrl}
-              onChange={(e) => setRepoUrl(e.target.value)}
-              aria-label="Repository URL"
-            />
-            <button className="btn btn-primary" onClick={handleConnectRepo}>
-              <Code2 size={14} /> Link Repo
-            </button>
-          </div>
-          {status ? <p style={{ fontSize: 13, color: "var(--sage)" }}>{status}</p> : null}
-        </div>
-        <div className="panel">
-          <div className="eyebrow-muted-tight mb-12">CI/CD & DEPLOY STATUS</div>
-          {[
-            "PostgreSQL migrations synced & validated.",
-            "Edge container images built & ready for deployment.",
-            "Integration test suite passing.",
-          ].map((text, i) => (
-            <div key={i} className="row-divider">
-              <div className="bullet-border accent">
-                <Check size={12} />
-              </div>
-              <div className="muted-md" style={{ color: "var(--ink)" }}>{text}</div>
-            </div>
-          ))}
+          <p className="muted-body">
+            Saves create real commits on the branch you chose. Review them on GitHub, or open the repository in
+            github.dev when you need a richer editor. Avera does not run builds or deploys for this Space, so
+            there is no CI status to show here.
+          </p>
         </div>
       </div>
     </AnimateIn>

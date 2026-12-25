@@ -13,19 +13,19 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How is this different from Jira, Linear, or Notion?",
-    a: "Those tools solve one slice each — tickets, issues, or docs — and leave the rest scattered. Avera keeps a Space's purpose, roadmap, tasks, Git activity, and conversation in one context, so nothing needs to be cross-referenced by hand.",
+    a: "Those tools solve one slice each: tickets, issues, or docs: and leave the rest scattered. Avera keeps a Space's purpose, roadmap, tasks, Git activity, and conversation in one context, so nothing needs to be cross-referenced by hand.",
   },
   {
     q: "What happens to an Idea once it's promoted?",
-    a: "Promoting an Idea creates a Space pre-seeded with that purpose. Nothing is lost — the original Idea stays linked, and the Space starts with a roadmap and task board instead of a blank page.",
+    a: "Promoting an Idea creates a Space pre-seeded with that purpose. Nothing is lost: the original Idea stays linked, and the Space starts with a roadmap and task board instead of a blank page.",
   },
   {
     q: "What security does Avera use?",
-    a: "Argon2id password hashing, TOTP multi-factor authentication, httpOnly session cookies, and workspace-scoped role permissions — covered in Settings → Security for every account.",
+    a: "Argon2id password hashing, TOTP multi-factor authentication, httpOnly session cookies, and workspace-scoped role permissions: covered in Settings → Security for every account.",
   },
   {
     q: "Does Avera have an API?",
-    a: "Yes, Spaces, tasks, and roadmap items run on a documented REST API — the same one the web app calls — so you can automate anything you can do by hand.",
+    a: "Yes, Spaces, tasks, and roadmap items run on a documented REST API: the same one the web app calls: so you can automate anything you can do by hand.",
   },
 ];
 

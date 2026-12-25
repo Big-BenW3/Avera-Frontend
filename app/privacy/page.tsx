@@ -6,11 +6,11 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { AnimateIn } from "@/components/Animations";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Avera",
+  title: "Privacy Policy: Avera",
   description: "What Avera collects, why it is collected, and the controls you have over it.",
 };
 
-const LAST_UPDATED = "7 November 2026";
+const LAST_UPDATED = "25 December 2026";
 // Set this to a monitored address before launch; the contact section renders only when it is set.
 const CONTACT_EMAIL: string | null = null;
 
@@ -25,6 +25,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
           <li><strong>Account details:</strong> your name, email address, and a password stored as an Argon2id hash. We never store your password in plain text.</li>
           <li><strong>Security data:</strong> if you enable two-factor authentication, the TOTP secret that backs it, plus the sessions signed in to your account.</li>
           <li><strong>Workspace content:</strong> the Spaces you create or join, including tasks, roadmap items, planning notes, ideas, chat messages, and linked design files or repositories.</li>
+          <li><strong>GitHub connection details:</strong> when you connect a repository, the owner and repo name, the branch you chose, and an optional access token. Tokens are encrypted on the server, never stored in plain text, and never returned to the browser.</li>
           <li><strong>Activity and notifications:</strong> events inside your Spaces (such as task changes and invitations) so teammates can follow progress.</li>
           <li><strong>Invitations:</strong> the email addresses you invite to a Space.</li>
         </ul>
@@ -58,7 +59,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>Members of a Space can see that Space&apos;s content. Public Spaces are visible to anyone, including people who are not signed in. Private Spaces are visible only to invited members. Your profile name may be shown to other members and in Discover.</p>
-        <p>Real-time audio and video calls are relayed through LiveKit. If you connect GitHub or Figma, Avera stores the links you add and reads only what those integrations need to display in your Space.</p>
+        <p>Real-time audio and video calls are relayed through LiveKit. If you connect GitHub or Figma, Avera stores the links and connection details you add. Repository files are read from GitHub when you browse them in a Space, and commits are created on GitHub only when you save an edit yourself.</p>
       </>
     ),
   },
@@ -67,7 +68,7 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
     title: "How we protect it",
     body: (
       <>
-        <p>Passwords are hashed with Argon2id, sessions use secure cookies, access inside a Space is controlled by roles, and two-factor authentication is available in Settings. No system is perfectly secure, so we also encourage a strong, unique password and turning on two-factor authentication.</p>
+        <p>Passwords are hashed with Argon2id, sessions use secure cookies, access inside a Space is controlled by roles, and two-factor authentication is available in Settings. GitHub access tokens are encrypted with AES-256 on the server before storage, and GitHub webhook signatures are verified before anything is accepted. No system is perfectly secure, so we also encourage a strong, unique password and turning on two-factor authentication.</p>
       </>
     ),
   },
@@ -78,6 +79,27 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
       <>
         <p>You can update your details and notification preferences, manage two-factor authentication, and review your sessions in <Link href="/settings">Settings</Link>. You can leave a Space at any time.</p>
         <p>You can ask us to correct, export, or delete your account and the personal data tied to it. We keep your data for as long as your account exists, and remove it when you delete the account, except where we are required to keep it by law.</p>
+      </>
+    ),
+  },
+  {
+    id: "github",
+    title: "GitHub and code in your Space",
+    body: (
+      <>
+        <p>When you connect a GitHub repository to a Space, Avera stores the repository identifier (owner and name), the branch you selected, and, if you supplied one, your access token encrypted on the server. The token is never sent back to the browser, never shown to other members, and is used only to read repository files and to create commits you trigger from the in-Space editor.</p>
+        <p>Files you open and commits you save go through the GitHub API under your token and its permissions. Commits appear on GitHub attributed according to GitHub rules. Disconnecting a repository in the Build tab deletes the stored connection and token from Avera. You can also revoke the token at any time in your GitHub settings.</p>
+        <p>Use a token scoped to the one repository, with only the Contents permissions the feature needs: read access to browse, read and write access to commit edits. Never paste a token with broader access than the job requires.</p>
+      </>
+    ),
+  },
+  {
+    id: "ai",
+    title: "AI assist",
+    body: (
+      <>
+        <p>AI assist runs only when someone in a Space asks a question or requests a breakdown. The request is answered from the sources enabled for that Space, which can include its roadmap, tasks, activity, design links, and build information. Chat messages and direct messages are never included, and that exclusion is enforced in the Space AI settings.</p>
+        <p>To generate an answer, the enabled content is sent to our model provider (NVIDIA NIM) over an encrypted connection. The question, the answer, and its citations are stored in the Space so teammates can review them. AI output can be inaccurate, so check important decisions before you rely on it.</p>
       </>
     ),
   },

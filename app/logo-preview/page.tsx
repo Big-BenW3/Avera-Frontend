@@ -11,13 +11,13 @@ const LOGOS = [
     file: "/logos/logo-3-ascent.svg",
     name: "Ascent",
     tagline: "A grounded A with an orbiting spark above it.",
-    meaning: "Launch and momentum — an idea taking flight.",
+    meaning: "Launch and momentum: an idea taking flight.",
   },
   {
     file: "/logos/logo-2-knot.svg",
     name: "Knot",
     tagline: "Two arcs meeting at a shared node.",
-    meaning: "Connection and collaboration — people joining around an idea.",
+    meaning: "Connection and collaboration: people joining around an idea.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function LogoPreviewPage() {
           <section key={logo.name} className="logo-preview-card">
             <div className="logo-preview-stage">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logo.file} alt={`Avera — ${logo.name} logo`} width={96} height={96} />
+              <img src={logo.file} alt={`Avera: ${logo.name} logo`} width={96} height={96} />
             </div>
             <div className="logo-preview-body">
               <h2 className="panel-title">{logo.name}</h2>

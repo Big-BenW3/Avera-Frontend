@@ -136,7 +136,7 @@ export default function LoginPage() {
           </div>
         </div>
         <PasswordField id="password" label="Password" value={password} onChange={setPassword} autoComplete="current-password" />
-        {/* Forgot password sits with the password field, not below the social note —
+        {/* Forgot password sits with the password field, not below the social note :
             it is the same concern, and a centred orphan between two left-aligned
             lines read as a mistake. */}
         <div className="auth-field-foot">

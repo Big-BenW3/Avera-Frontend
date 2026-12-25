@@ -1,9 +1,7 @@
 import { ArrowRight, Check, Cpu, GitBranch, Layers } from "lucide-react";
 import { AnimateIn } from "@/components/Animations";
 import Link from "next/link";
-import WorkspacePreview from "@/components/WorkspacePreview";
-import HeroBackdrop from "@/components/HeroBackdrop";
-import HeroTitle from "@/components/HeroTitle";
+import Image from "next/image";
 import OpenSpaces from "@/components/OpenSpaces";
 import ThemeToggle from "@/components/ThemeToggle";
 import { AveraLogo } from "@/components/AuthCard";
@@ -28,7 +26,7 @@ const CAPABILITIES = [
   {
     n: "04",
     title: "Git & Toolchain Integrations",
-    body: "Connect GitHub repositories, link Figma design files, and track deployment states within the workspace.",
+    body: "Connect a GitHub repo, browse its files, and commit edits without leaving the Space. Figma links and deploy state sit beside the tasks they belong to.",
   },
   {
     n: "05",
@@ -84,39 +82,114 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      {/* HERO SECTION */}
-      <section className="hero hero--technical hero--stage">
-        <HeroBackdrop />
-        <div className="container hero-stage">
-          <HeroTitle text="Avera" />
-          <AnimateIn delay={0.1}>
-            <h1 className="hero-tagline">Where technical ideas become shipped products.</h1>
-          </AnimateIn>
-          <AnimateIn delay={0.18}>
-            <p className="hero-subtitle">
-              One home for engineering teams and technical founders: live roadmaps, Git-integrated
-              tasks, architecture planning, and real-time collaboration.
-            </p>
-          </AnimateIn>
-          <AnimateIn delay={0.26}>
-            <div className="hero-actions">
-              <Link href="/signup" className="btn btn-primary btn-large">
-                Create a Space <ArrowRight size={15} />
-              </Link>
-              <Link href="/discover" className="btn btn-secondary btn-large">
-                Explore Spaces
-              </Link>
+      {/* HERO: offset editorial. Copy left, a real working photo and one
+          product card right. The card is the focal point, the photo is air. */}
+      <section className="hero hero--editorial">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <AnimateIn>
+              <span className="hero-kicker">
+                <svg className="hero-kicker-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M5 16L16 6L27 16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="16" cy="20" r="2.6" fill="currentColor" />
+                </svg>
+                For engineering teams and founders
+              </span>
+            </AnimateIn>
+            <AnimateIn delay={0.08}>
+              <h1>
+                Where technical ideas become <em>shipped products.</em>
+              </h1>
+            </AnimateIn>
+            <AnimateIn delay={0.16}>
+              <p className="hero-subtitle">
+                One home for the work itself: live roadmaps, tasks tied to your
+                GitHub repo, architecture notes, and the conversation beside them.
+              </p>
+            </AnimateIn>
+            <AnimateIn delay={0.24}>
+              <div className="hero-actions">
+                <Link href="/signup" className="btn btn-primary btn-large">
+                  Create a Space <ArrowRight size={15} />
+                </Link>
+                <Link href="/discover" className="btn btn-secondary btn-large">
+                  Explore Spaces
+                </Link>
+              </div>
+            </AnimateIn>
+            <AnimateIn delay={0.32}>
+              <ul className="hero-points">
+                <li>Free while in beta</li>
+                <li>No credit card required</li>
+                <li>Code in the Space, straight from GitHub</li>
+              </ul>
+            </AnimateIn>
+          </div>
+
+          <AnimateIn delay={0.2} className="hero-scene-wrap">
+            <div className="hero-scene">
+              <div className="hero-photo">
+                <Image
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129cdd7?q=80&w=1600&auto=format&fit=crop"
+                  alt="A team working together around a table with laptops"
+                  width={1200}
+                  height={900}
+                  priority
+                />
+                <div className="hero-photo-wash" aria-hidden="true" />
+              </div>
+              <div className="hero-photo--inset" aria-hidden="true">
+                <Image
+                  src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop"
+                  alt=""
+                  fill
+                  sizes="168px"
+                />
+              </div>
+              <div className="hero-card">
+                <div className="hero-card-head">
+                  <div>
+                    <span className="hero-card-space">Space · Atlas billing rewrite</span>
+                    <span className="hero-card-title">Invoice schema migration sprint</span>
+                  </div>
+                  <span className="hero-card-status">
+                    <span className="hero-card-dot" aria-hidden="true" /> Building
+                  </span>
+                </div>
+                <div className="hero-card-progress">
+                  <div className="hero-card-track" role="img" aria-label="5 of 8 tasks done">
+                    <span className="hero-card-fill" />
+                  </div>
+                  <span className="hero-card-count">5 of 8</span>
+                </div>
+                <ul className="hero-card-tasks">
+                  <li>
+                    Migrate the invoice schema <em style={{ color: "var(--sage)" }}>Done</em>
+                  </li>
+                  <li>
+                    Retry failed Stripe webhooks <em>In progress</em>
+                  </li>
+                  <li>
+                    Backfill charges from March <em>Queued</em>
+                  </li>
+                </ul>
+                <div className="hero-card-foot">
+                  <div className="hero-card-people" aria-hidden="true">
+                    <span>MR</span>
+                    <span>TK</span>
+                    <span className="hero-card-more">+3</span>
+                  </div>
+                  <span className="hero-card-note">Updated 12 min ago by Mira O.</span>
+                </div>
+              </div>
+              <p className="hero-caption">
+                <svg className="hero-caption-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M5 16L16 6L27 16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="16" cy="20" r="2.6" fill="currentColor" />
+                </svg>
+                Purpose, tasks, code, and talk in one room, not six tabs.
+              </p>
             </div>
-          </AnimateIn>
-          <AnimateIn delay={0.34}>
-            <ul className="hero-points">
-              <li>Free while in beta</li>
-              <li>No credit card required</li>
-              <li>Self-hostable backend</li>
-            </ul>
-          </AnimateIn>
-          <AnimateIn delay={0.42} className="hero-visual">
-            <WorkspacePreview />
           </AnimateIn>
         </div>
       </section>
@@ -165,7 +238,7 @@ export default function LandingPage() {
           <AnimateIn delay={0.1}>
             <h2 className="section-title center mb-48">Built for technical operators.</h2>
           </AnimateIn>
-          <div className="people-grid">
+          <div className="personas-grid">
             {PERSONAS.map((card, i) => (
               <AnimateIn key={card.role} delay={0.08 * (i + 1)}>
                 <article className="tech-persona-card">
@@ -232,6 +305,7 @@ export default function LandingPage() {
             <Link href="/discover">Discover</Link>
             <Link href="/ideas">Ideas</Link>
             <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
             <Link href="/login">Sign in</Link>
             <Link href="/signup">Sign up</Link>
           </div>

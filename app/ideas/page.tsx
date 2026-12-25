@@ -43,7 +43,7 @@ function IdeasInner() {
       const res = await api.discover.ideas(cat === "All" ? undefined : cat);
       setIdeas(res.items.map((i) => toIdea(i)));
     } catch {
-      toast("Could not load ideas — is the API running?", "error");
+      toast("Could not load ideas: is the API running?", "error");
     } finally {
       setLoading(false);
     }

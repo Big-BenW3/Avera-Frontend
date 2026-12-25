@@ -73,15 +73,15 @@ function DiscoverInner() {
           <div className="filter-row" style={{ marginBottom: 24 }}>
             <div className="metrics-tile" style={{ minWidth: 160 }}>
               <div className="metrics-tile-label">Live ideas</div>
-              <div className="metrics-tile-value">{loading ? "—" : ideas.length}</div>
+              <div className="metrics-tile-value">{loading ? "…" : ideas.length}</div>
             </div>
             <div className="metrics-tile" style={{ minWidth: 160 }}>
               <div className="metrics-tile-label">Open Spaces</div>
-              <div className="metrics-tile-value">{loading ? "—" : spaces.length}</div>
+              <div className="metrics-tile-value">{loading ? "…" : spaces.length}</div>
             </div>
             <div className="metrics-tile" style={{ minWidth: 180 }}>
               <div className="metrics-tile-label">People interested</div>
-              <div className="metrics-tile-value">{loading ? "—" : totalInterest}</div>
+              <div className="metrics-tile-value">{loading ? "…" : totalInterest}</div>
             </div>
           </div>
         </AnimateIn>

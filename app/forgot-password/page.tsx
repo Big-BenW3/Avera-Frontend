@@ -14,7 +14,7 @@ import { AuthShell, AuthSplit, AuthSwap, PasswordField, SubmitButton } from "@/c
  * not the account exists so emails cannot be enumerated.
  *
  * Stage 2 consumes the ticket. The API currently returns the ticket in the
- * response body because no transactional email provider is wired yet — so we
+ * response body because no transactional email provider is wired yet: so we
  * hand it to the user directly instead of pretending an inbox exists. Once email
  * is connected, delete the ticket notice below and deep-link the emailed URL to
  * /forgot-password?ticket=...

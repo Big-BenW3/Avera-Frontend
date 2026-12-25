@@ -36,6 +36,16 @@ export type ApiPlanningNote = { id: string; spaceId: string; title: string; body
 export type ApiRoadmapItem = { id: string; spaceId: string; horizon: "now" | "next" | "later"; title: string; description?: string | null };
 export type Announcement = { id: string; title: string; body?: string; priority?: number };
 export type Person = { id: string; handle: string; displayName: string; bio?: string | null; skills?: string[] };
+export type GithubConnection = {
+  id: string; spaceId: string; provider: string; externalId: string;
+  metadata: {
+    repoUrl?: string; branch?: string; defaultBranch?: string; verified?: boolean;
+    lastCommitAt?: string; lastPushAt?: string;
+  };
+  createdAt?: string; updatedAt?: string;
+};
+export type RepoTreeItem = { name: string; path: string; type: "file" | "dir"; size: number | null; sha: string | null };
+export type RepoFile = { path: string; sha: string | null; size: number | null; content: string };
 
 // ---- Mappers: server -> display ----
 export function toIdea(item: ApiIdea): Idea {

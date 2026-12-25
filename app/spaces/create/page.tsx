@@ -60,7 +60,7 @@ export default function CreateSpacePage() {
         try {
           await api.spaces.invite(space.slug, { email: inviteEmail.trim() });
         } catch {
-          setError("Space created, but the invite email failed — resend it from the Team tab.");
+          setError("Space created, but the invite email failed: resend it from the Team tab.");
         }
       }
       router.push(`/spaces/${space.slug}`);
@@ -161,8 +161,8 @@ export default function CreateSpacePage() {
                         value={visibility}
                         onChange={(e) => setVisibility(e.target.value as "public" | "private")}
                       >
-                        <option value="private">Private — invite people with intention</option>
-                        <option value="public">Public — open to thoughtful collaborators</option>
+                        <option value="private">Private: invite people with intention</option>
+                        <option value="public">Public: open to thoughtful collaborators</option>
                       </select>
                     </div>
                   </div>
@@ -192,7 +192,7 @@ export default function CreateSpacePage() {
                 )}
 
                 {error ? <p role="alert" className="form-error">{error}</p> : null}
-                {createdSlug ? <p style={{ fontSize: 13 }}>Created — opening /spaces/{createdSlug}…</p> : null}
+                {createdSlug ? <p style={{ fontSize: 13 }}>Created: opening /spaces/{createdSlug}…</p> : null}
 
                 <div className="row-12 mt-24">
                   {step > 1 && (
@@ -225,7 +225,7 @@ export default function CreateSpacePage() {
               <div className="panel">
                 <div className="eyebrow-muted-tight mb-16">What is a Space?</div>
                 <p className="muted-body mb-16">
-                  A Space is a dedicated room for one meaningful project. It holds the purpose, the people, the tasks, the conversation, and the progress — all in one place.
+                  A Space is a dedicated room for one meaningful project. It holds the purpose, the people, the tasks, the conversation, and the progress: all in one place.
                 </p>
                 <p className="muted-body">
                   Think of it as a shared home for your idea. No context-switching. No scattered tools. Just the work and the people who care about it.

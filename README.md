@@ -1,6 +1,6 @@
-# Avera — Frontend
+# Avera: Frontend
 
-The Avera collaboration platform web app — a purpose-led home for ideas, collaboration, and launches. Built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS**, **TanStack Query**, and **Vitest**.
+The Avera collaboration platform web app: a purpose-led home for ideas, collaboration, and launches. Built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS**, **TanStack Query**, and **Vitest**.
 
 This repository is the **standalone frontend** for Avera. It contains no backend credentials or secrets. It talks to the separately deployed [Avera backend](https://github.com/Big-BenW3/Avera-backend) over a REST API with secure cookie credentials.
 
@@ -14,7 +14,7 @@ This repository is the **standalone frontend** for Avera. It contains no backend
 | UI | React 19 |
 | Language | TypeScript (strict) |
 | Styling | Tailwind CSS via global CSS + design tokens |
-| Fonts | Manrope (display) + DM Sans (body), via `next/font/google` |
+| Fonts | Newsreader (display serif) + Plus Jakarta Sans (body) + DM Mono (data), self-hosted woff2 via `next/font/local` |
 | Icons | lucide-react |
 | Server state | TanStack Query (`@tanstack/react-query`) |
 | Tests | Vitest |
@@ -49,7 +49,7 @@ The only variable the frontend needs today:
 |---|---|---|
 | `NEXT_PUBLIC_API_BASE_URL` | Base URL of the Avera backend API | `http://localhost:4000` |
 
-> Keep `.env` out of version control — it is gitignored. Only `.env.example` (no secrets) is committed.
+> Keep `.env` out of version control: it is gitignored. Only `.env.example` (no secrets) is committed.
 
 ### Run
 
@@ -92,6 +92,8 @@ app/                     Next.js App Router pages (routes)
   inbox/                 Notifications / inbox
   profile/               Current user profile
   settings/              Account settings
+  privacy/ + terms/      Legal pages
+  error.tsx + loading.tsx  Route error boundary and loading skeleton
   not-found.tsx          404 page
 components/              Shared UI components
   Animations.tsx         Motion primitives
@@ -101,14 +103,17 @@ components/              Shared UI components
   ProductNav.tsx         App navigation
   ReportButton.tsx       Report / safety flow
   Skeleton.tsx           Skeleton loaders
-  ThemeToggle.tsx        Light/dark theme switcher
+  ThemeToggle.tsx        Light/dark theme switcher (icon follows the theme provider)
   Toast.tsx              Toast notifications
-  WorkspacePreview.tsx   Space preview card
+  CodeWorkspace.tsx      GitHub connect, file browser, and in-Space editor
 lib/                     Client-side infrastructure
   api.ts                 Typed REST client for the backend gateway
   auth.tsx               Auth provider/session state
   models.ts              Shared API response types
   query.tsx              TanStack Query providers & hooks
+  theme.tsx              Theme provider (stored choice, OS preference, cross-tab sync)
+  realtime.ts            WebSocket subscription hook with reconnect backoff
+  validate.ts            Client-side input hygiene and open-redirect guard
 ```
 
 ---
@@ -134,13 +139,13 @@ See the [`ROUTES.md`](ROUTES.md) for the screen-to-route map and [`DESIGN.md`](D
 Format rules:
 
 - Client-visible `NEXT_PUBLIC_*` variables are safe to expose to the browser.
-- **Never put** database URLs, LiveKit API secrets, NVIDIA keys, storage credentials, or OAuth client secrets in frontend `.env` — those belong only in the backend server environment.
+- **Never put** database URLs, LiveKit API secrets, NVIDIA keys, storage credentials, or OAuth client secrets in frontend `.env`: those belong only in the backend server environment.
 
 ---
 
 ## Deployment (Vercel)
 
-The frontend is a standard Next.js 15 App Router app — Vercel deploys it with **zero configuration** (no `vercel.json` needed; the Next.js framework preset is auto-detected, and the Node version comes from the `engines` field: Node 22+).
+The frontend is a standard Next.js 15 App Router app: Vercel deploys it with **zero configuration** (no `vercel.json` needed; the Next.js framework preset is auto-detected, and the Node version comes from the `engines` field: Node 22+).
 
 ### Steps
 
@@ -153,19 +158,19 @@ The frontend is a standard Next.js 15 App Router app — Vercel deploys it with 
    | `NEXT_PUBLIC_API_BASE_URL` | Your deployed backend URL, e.g. `https://api.avera.example` |
 
    > ⚠️ `NEXT_PUBLIC_*` values are **baked in at build time**. If unset, the app falls back to `http://localhost:4000` and every API call will fail in the deployed site. Set it before the first build.
-4. On the backend, add your Vercel domain(s) (e.g. `https://<project>.vercel.app` and any custom domain) to the `WEB_ORIGIN` CORS allowlist — auth uses cookie credentials (`credentials: "include"`), so requests from any other origin are blocked.
+4. On the backend, add your Vercel domain(s) (e.g. `https://<project>.vercel.app` and any custom domain) to the `WEB_ORIGIN` CORS allowlist: auth uses cookie credentials (`credentials: "include"`), so requests from any other origin are blocked.
 
 ### Pre-deploy checklist (all verified locally)
 
 ```bash
 npm install       # dependencies install cleanly from package-lock.json
 npm run check     # tsc --noEmit passes
-npm test          # vitest passes (no test files yet → exits 0)
-npm run build     # next build succeeds: 14 routes (13 static + 1 dynamic /spaces/[slug])
+npm test          # vitest passes (tests/validate.test.ts)
+npm run build     # next build succeeds: 16 routes (15 static + 1 dynamic /spaces/[slug])
 ```
 
 ---
 
 ## License
 
-Private / proprietary — all rights reserved.
+Private / proprietary: all rights reserved.

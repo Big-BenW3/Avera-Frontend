@@ -18,7 +18,7 @@ export default function OnboardingPage() {
   function handleNext() {
     setError(null);
     if (step === 1 && !role) {
-      setError("Choose the energy you want to bring — you can change it later.");
+      setError("Choose the energy you want to bring: you can change it later.");
       return;
     }
     if (step < 3) {
@@ -94,7 +94,7 @@ export default function OnboardingPage() {
           )}
           {step === 2 && (
             <div className="field">
-              <label htmlFor="interests">Core stack & interests (comma separated — saved to profile)</label>
+              <label htmlFor="interests">Core stack & interests (comma separated: saved to profile)</label>
               <textarea
                 id="interests"
                 className="input input-textarea"

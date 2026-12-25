@@ -1,39 +1,28 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/lib/theme";
 
-type Theme = "light" | "dark";
-
+/**
+ * The visible icon is driven by the html dataset in CSS (see globals.css),
+ * not by React state, so the icon is correct on first paint in every tab
+ * and never flashes while state catches up. The provider owns the value.
+ */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
-
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-  }, []);
-
-  const toggle = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("avera-theme", next);
-    } catch {
-      // localStorage unavailable — theme still applies for this session
-    }
-  };
-
-  const label = `Switch to ${theme === "dark" ? "light" : "dark"} theme`;
+  const { theme, toggleTheme } = useTheme();
+  const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 
   return (
     <button
       type="button"
       className="theme-toggle"
-      onClick={toggle}
+      onClick={toggleTheme}
       aria-label={label}
+      aria-pressed={theme === "dark"}
       title={label}
     >
-      {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+      <Sun className="icon-sun" size={15} aria-hidden="true" />
+      <Moon className="icon-moon" size={15} aria-hidden="true" />
     </button>
   );
 }
