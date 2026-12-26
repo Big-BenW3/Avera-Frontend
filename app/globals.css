@@ -8,45 +8,45 @@
    ============================================================ */
 
 :root {
-  --canvas: #faf5ee;
-  --canvas-warm: #f3eadd;
-  --paper: #fffdf9;
-  --paper-hover: #f7eddc;
-  --paper-raised: #fffefa;
+  --canvas: #ffffff;
+  --canvas-warm: #f7faff;
+  --paper: #ffffff;
+  --paper-hover: #eef4ff;
+  --paper-raised: #f8fbff;
 
-  /* Ink: espresso on milk. Dust values measured at 4.5:1 or better. */
-  --ink: #2b2118;
-  --dust: #6e6259;
-  --dust-light: #756655;
+  /* Ink: deep navy on white. Dust values measured at 4.5:1 or better. */
+  --ink: #0f1e33;
+  --dust: #54677f;
+  --dust-light: #647b96;
 
-  /* Accent: persimmon is the single brand voice.
-     --terracotta keeps its legacy name and now holds persimmon values. */
-  --terracotta: #b93a1a;
-  --terracotta-deep: #9c2f12;
-  --terracotta-light: #fdebd9;
-  --clay: #3e6b8e; /* muted steel, status only: never a second brand accent */
-  --sage: #4e6e35;
-  --sage-light: #e7eedd;
-  --clay-tint: #e4ecf1;
-  --blush: #f6c9b8;
-  --sky-soft: #f3eadd;
-  --honey: #d9a441;
-  --honey-deep: #8a6414;
+  /* Accent: blue is the single action colour.
+     --terracotta keeps its legacy name and now holds blue values. */
+  --terracotta: #2563eb;
+  --terracotta-deep: #1d4ed8;
+  --terracotta-light: #e3edff;
+  --clay: #64748b; /* muted steel, status only: never a second brand accent */
+  --sage: #15803d;
+  --sage-light: #dcfce7;
+  --clay-tint: #eef2f7;
+  --blush: #e2e8f0;
+  --sky-soft: #f7faff;
+  --honey: #0284c7;
+  --honey-deep: #0369a1;
   /* Complementary teal: brightens against persimmon, labels and highlights only. */
-  --teal: #0f766e;
-  --teal-light: #d7f0ec;
+  --teal: #0369a1;
+  --teal-light: #e0f2fe;
   /* Text color for content sitting ON the accent fill */
-  --accent-ink: #fffdf9;
+  --accent-ink: #ffffff;
   /* Destructive actions only */
-  --danger: #b42318;
-  --danger-light: #fdece8;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
 
   /* Warm hairline borders and espresso-tinted shadows */
-  --border: rgba(43, 33, 24, 0.13);
-  --border-strong: rgba(43, 33, 24, 0.22);
-  --shadow-sm: 0 1px 2px rgba(43, 33, 24, 0.07);
-  --shadow-md: 0 4px 14px rgba(43, 33, 24, 0.1);
-  --shadow-lg: 0 16px 38px rgba(43, 33, 24, 0.16);
+  --border: rgba(15, 30, 51, 0.13);
+  --border-strong: rgba(15, 30, 51, 0.22);
+  --shadow-sm: 0 1px 2px rgba(15, 30, 51, 0.07);
+  --shadow-md: 0 4px 14px rgba(15, 30, 51, 0.1);
+  --shadow-lg: 0 16px 38px rgba(15, 30, 51, 0.16);
 
   /* Type: serif display for titles, sans body, mono for labels and data */
   --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
@@ -54,19 +54,19 @@
   --font-mono: var(--font-dm), "DM Mono", ui-monospace, monospace;
 
   /* Auth mural: dawn wash panel, espresso copy in light theme */
-  --mural-1: #f6c9b8;
-  --mural-2: #fdebd9;
-  --mural-3: #faf5ee;
-  --mural-4: #f1e6d2;
-  --mural-5: #dde5cb;
-  --mural-wash: rgba(228, 87, 46, 0.16);
-  --mural-sun: rgba(217, 164, 65, 0.28);
-  --mural-sage: rgba(91, 126, 63, 0.2);
-  --mural-clay: rgba(62, 107, 142, 0.14);
-  --mural-ink: #2b2118;
-  --mural-ink-soft: #5c4b3a;
-  --mural-ink-faint: rgba(43, 33, 24, 0.58);
-  --mural-ink-accent: #0f766e;
+  --mural-1: #dbeafe;
+  --mural-2: #eff6ff;
+  --mural-3: #ffffff;
+  --mural-4: #f0f9ff;
+  --mural-5: #e0f2fe;
+  --mural-wash: rgba(37, 99, 235, 0.14);
+  --mural-sun: rgba(56, 189, 248, 0.3);
+  --mural-sage: rgba(2, 132, 199, 0.16);
+  --mural-clay: rgba(100, 116, 139, 0.14);
+  --mural-ink: #0f1e33;
+  --mural-ink-soft: #41597a;
+  --mural-ink-faint: rgba(15, 30, 51, 0.58);
+  --mural-ink-accent: #2563eb;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -77,61 +77,61 @@
 
   --r-card: 18px;
   --r-input: 12px;
-  --r-cta: 14px;
+  --r-cta: 999px;
   --r-sm: 9px;
-  --r-pill: 12px;
+  --r-pill: 999px;
 
   --wrap: 1200px;
 }
 
 [data-theme="dark"] {
-  /* Lamplit umber dark: warm brown elevation steps, never cold slate */
-  --canvas: #1d1712;
-  --canvas-warm: #241b14;
-  --paper: #2a211a;
-  --paper-hover: #35291d;
-  --paper-raised: #2f241b;
-  --ink: #f5ede3;
-  --dust: #c8b8a6;
-  --dust-light: #a68f78;
+  /* Deep navy dark: blue-black elevation steps, never pure black */
+  --canvas: #0a1120;
+  --canvas-warm: #0e1930;
+  --paper: #101c33;
+  --paper-hover: #16263f;
+  --paper-raised: #13233c;
+  --ink: #f2f6fc;
+  --dust: #a9bcd4;
+  --dust-light: #7e93ad;
   /* Persimmon brightens on umber: #e4572e reads 4.82:1 as text on canvas
      and carries umber text at the same ratio as a button fill. */
-  --terracotta: #e4572e;
-  --terracotta-deep: #ff8a5c;
-  --terracotta-light: #3d2317;
-  --clay: #8fb8dc; /* muted steel, status only: never a second brand accent */
-  --sage: #a9c68a;
-  --sage-light: #26331b;
-  --clay-tint: #223140;
-  --blush: #4a2e22;
-  --sky-soft: #26331b;
-  --honey: #e3b655;
-  --honey-deep: #e3b655;
-  --teal: #2ec4b6;
-  --teal-light: #123b36;
-  --accent-ink: #1d1712;
-  --danger: #ff7a6b;
-  --danger-light: #3a1d18;
-  --border: rgba(245, 237, 227, 0.14);
-  --border-strong: rgba(245, 237, 227, 0.24);
-  --shadow-sm: 0 1px 2px rgba(10, 6, 3, 0.4);
-  --shadow-md: 0 4px 14px rgba(10, 6, 3, 0.45);
-  --shadow-lg: 0 16px 40px rgba(10, 6, 3, 0.55);
+  --terracotta: #6ea8ff;
+  --terracotta-deep: #93c2ff;
+  --terracotta-light: #16283f;
+  --clay: #94a3b8; /* muted steel, status only: never a second brand accent */
+  --sage: #4ade80;
+  --sage-light: #0f2e1f;
+  --clay-tint: #1e293b;
+  --blush: #1e293b;
+  --sky-soft: #0f2e1f;
+  --honey: #38bdf8;
+  --honey-deep: #7dd3fc;
+  --teal: #38bdf8;
+  --teal-light: #0c2b3e;
+  --accent-ink: #0a1120;
+  --danger: #f87171;
+  --danger-light: #2a1215;
+  --border: rgba(226, 238, 255, 0.14);
+  --border-strong: rgba(226, 238, 255, 0.24);
+  --shadow-sm: 0 1px 2px rgba(2, 6, 17, 0.4);
+  --shadow-md: 0 4px 14px rgba(2, 6, 17, 0.45);
+  --shadow-lg: 0 16px 40px rgba(2, 6, 17, 0.55);
 
   /* Auth mural at night: deep umber panel, cream copy */
-  --mural-1: #17100b;
-  --mural-2: #241a12;
-  --mural-3: #2e2118;
-  --mural-4: #3a2a1c;
-  --mural-5: #4a3421;
-  --mural-wash: rgba(228, 87, 46, 0.22);
-  --mural-sun: rgba(217, 164, 65, 0.24);
-  --mural-sage: rgba(169, 198, 138, 0.16);
-  --mural-clay: rgba(143, 184, 220, 0.12);
-  --mural-ink: #f5ede3;
-  --mural-ink-soft: #cbb59a;
-  --mural-ink-faint: rgba(245, 237, 227, 0.55);
-  --mural-ink-accent: #2ec4b6;
+  --mural-1: #0a1120;
+  --mural-2: #0e1930;
+  --mural-3: #14263f;
+  --mural-4: #1a3355;
+  --mural-5: #203c63;
+  --mural-wash: rgba(59, 130, 246, 0.22);
+  --mural-sun: rgba(56, 189, 248, 0.26);
+  --mural-sage: rgba(125, 211, 252, 0.16);
+  --mural-clay: rgba(148, 163, 184, 0.14);
+  --mural-ink: #f2f6fc;
+  --mural-ink-soft: #a9bcd4;
+  --mural-ink-faint: rgba(226, 238, 255, 0.55);
+  --mural-ink-accent: #7fb0ff;
 }
 
 /* ─── RESET ─── */
@@ -349,7 +349,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   justify-content: center;
   gap: 7px;
   min-height: 40px;
-  padding: 9px 18px;
+  padding: 10px 22px;
   border: 1px solid transparent;
   border-radius: var(--r-cta);
   background: var(--paper);
@@ -386,7 +386,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .btn-ghost { background: transparent; color: var(--dust); border-color: transparent; }
 .btn-ghost:hover { background: var(--paper); color: var(--ink); }
 
-.btn-large { min-height: 48px; padding: 12px 24px; font-size: 15px; border-radius: var(--r-input); }
+.btn-large { min-height: 48px; padding: 12px 28px; font-size: 15px; border-radius: var(--r-cta); }
 .btn-sm { min-height: 40px; padding: 7px 13px; font-size: 13px; }
 @media (pointer: coarse) {
   .btn-sm, .chip { min-height: 44px; }
@@ -407,9 +407,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  padding: 5px 12px;
+  padding: 5px 14px;
   border: 1px solid var(--border);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   background: var(--paper-raised);
   color: var(--dust);
   font-size: 13px;
@@ -1008,10 +1008,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(43, 33, 24, 0) 0%,
-    rgba(43, 33, 24, 0.16) 18%,
-    rgba(43, 33, 24, 0.16) 82%,
-    rgba(43, 33, 24, 0) 100%
+    rgba(15, 30, 51, 0) 0%,
+    rgba(15, 30, 51, 0.16) 18%,
+    rgba(15, 30, 51, 0.16) 82%,
+    rgba(15, 30, 51, 0) 100%
   );
 }
 [data-theme="dark"] .auth-art .seam-edge,
@@ -1197,7 +1197,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
     linear-gradient(180deg, color-mix(in srgb, var(--canvas) 60%, transparent) 0%, transparent 26%, transparent 66%, var(--canvas) 100%);
 }
 .hero-photo-inner { max-width: 820px; text-align: center; }
-.hero-photo-inner h1 { font-family: var(--font-display); font-size: clamp(46px, 6.2vw, 78px); line-height: 1.02; letter-spacing: -0.015em; max-width: 15ch; margin-inline: auto; }
+.hero-photo-inner h1 { font-family: var(--font-display); font-size: clamp(42px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -0.015em; max-width: 24ch; margin-inline: auto; }
+.hero-photo-inner .hero-line { display: block; }
 .hero-photo-inner h1 em { font-style: italic; color: var(--terracotta); }
 .hero-photo-inner .hero-subtitle { font-size: 19px; margin-top: 22px; margin-inline: auto; }
 .hero-photo-inner .hero-actions { justify-content: center; margin-top: 32px; }

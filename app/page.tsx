@@ -99,21 +99,22 @@ export default function LandingPage() {
           </AnimateIn>
           <AnimateIn delay={0.08}>
             <h1>
-              Where technical ideas become <em>shipped products.</em>
+              <span className="hero-line">Where technical ideas</span>
+              <span className="hero-line">
+                become <em>shipped products.</em>
+              </span>
             </h1>
           </AnimateIn>
           <AnimateIn delay={0.16}>
             <p className="hero-subtitle">
-              One home for the work itself: live roadmaps, tasks tied to your
-              GitHub repo, architecture notes, and the conversation beside them.
-              Connect the repo, edit code from inside the Space, and keep every
-              decision next to the tasks it was made on.
+              A calm space for your team'''s work: plan together, talk beside
+              the tasks, and always know what is happening and what comes next.
             </p>
           </AnimateIn>
           <AnimateIn delay={0.24}>
             <div className="hero-actions">
               <Link href="/signup" className="btn btn-primary btn-large">
-                Create a Space <ArrowRight size={15} />
+                Create a Space <ArrowRight size={16} />
               </Link>
               <Link href="#capabilities" className="btn btn-secondary btn-large">
                 See how it works

@@ -1,21 +1,20 @@
-# Design System: Avera: Warm Human Studio (rebuilt)
+# Design System: Avera: Minimal White and Blue (rebuilt)
 
 ## 1. Visual Theme & Atmosphere
 A warm, optimistic collaboration studio: milk-cream air, one ripe persimmon voice, honey + sage + blush support. Density 4 (balanced daily-app breathing room), variance 5 (offset asymmetric marketing surfaces, predictable friendly app interiors), motion 5 (gentle rise + drift, never performative). The mood is a sunlit workshop: real photography, hand-drawn house marks, tape and paper textures. Chrome recedes, people and work lead.
 
 ## 2. Color Palette & Roles
-- **Milk Canvas** (#FAF5EE): Primary page background, warm air
-- **Paper** (#FFFDF9): Cards, panels, auth form side
-- **Espresso Ink** (#2B2118): Primary text, headlines, logo wordmark
-- **Warm Dust** (#6E6259): Secondary text, descriptions, metadata (darkened from #8A7D72 so small text holds 4.5:1 on milk)
-- **Persimmon** (#E4572E): THE single voice: logo mark, dark theme accent, focus rings, links
-- **Deep Persimmon** (#B93A1A): Primary CTA fill in light theme (white label holds 5.7:1), hover, emphasis, mural eyebrows
-- **Persimmon Wash** (#FDEBD9): Tints: active chips, kickers, focus rings
-- **Honey** (#D9A441): Secondary warmth: progress bars, tape, highlights
-- **Sage** (#5B7E3F): Trust, live, complete, success states only
-- **Blush** (#F6C9B8): Soft support: avatars, photographic warmth
-- Dark theme: lamplit umber (#1D1712 canvas), never cold slate
-- Banned: pure black, neon, gradients on buttons, second accent voices
+- **White Canvas** (#FFFFFF): Primary page background, minimal and airy
+- **Mist Panel** (#F7FAFF): Raised panels, code and inset surfaces on white
+- **Navy Ink** (#0F1E33): Primary text and headlines
+- **Slate Dust** (#54677F): Secondary text, descriptions, metadata (holds 4.5:1 on white)
+- **Action Blue** (#2563EB): THE single action colour: primary pill buttons (white label holds 5.2:1), links, focus rings, active states. Legacy token name --terracotta now holds blue values.
+- **Deep Blue** (#1D4ED8): Hover and emphasis for action blue
+- **Blue Wash** (#E3EDFF): Tints for active chips, kickers, focus rings
+- **Sky Support** (#0369A1, tint #E0F2FE): Complementary brightener for eyebrows, counters, and highlights, used sparingly beside action blue
+- **Sage** (#15803D): Success, live, and complete states only
+- **Dark theme:** deep navy (#0A1120 canvas, #101C33 panels), action blue brightens to #6EA8FF so text and fills both hold contrast. Never brown, never pure black.
+- **Banned:** pure black, neon, gradient buttons, second warm accent voices
 
 ## 3. Typography Rules
 - **Display:** Newsreader (self-hosted variable serif, 400 to 700): headlines and page titles, tight leading, controlled scale. Italic emphasis in persimmon for one phrase max. Newsreader stands in for Instrument Serif because the variable file is already self-hosted with zero build-time network dependency.
