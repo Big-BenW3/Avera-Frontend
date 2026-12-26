@@ -107,7 +107,7 @@ export default function LandingPage() {
           </AnimateIn>
           <AnimateIn delay={0.16}>
             <p className="hero-subtitle">
-              A calm space for your team'''s work: plan together, talk beside
+              A calm space for working together: plan together, talk beside
               the tasks, and always know what is happening and what comes next.
             </p>
           </AnimateIn>
