@@ -32,6 +32,9 @@
   --sky-soft: #f3eadd;
   --honey: #d9a441;
   --honey-deep: #8a6414;
+  /* Complementary teal: brightens against persimmon, labels and highlights only. */
+  --teal: #0f766e;
+  --teal-light: #d7f0ec;
   /* Text color for content sitting ON the accent fill */
   --accent-ink: #fffdf9;
   /* Destructive actions only */
@@ -63,7 +66,7 @@
   --mural-ink: #2b2118;
   --mural-ink-soft: #5c4b3a;
   --mural-ink-faint: rgba(43, 33, 24, 0.58);
-  --mural-ink-accent: #b93a1a;
+  --mural-ink-accent: #0f766e;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -104,6 +107,8 @@
   --sky-soft: #26331b;
   --honey: #e3b655;
   --honey-deep: #e3b655;
+  --teal: #2ec4b6;
+  --teal-light: #123b36;
   --accent-ink: #1d1712;
   --danger: #ff7a6b;
   --danger-light: #3a1d18;
@@ -126,7 +131,7 @@
   --mural-ink: #f5ede3;
   --mural-ink-soft: #cbb59a;
   --mural-ink-faint: rgba(245, 237, 227, 0.55);
-  --mural-ink-accent: #ff8a5c;
+  --mural-ink-accent: #2ec4b6;
 }
 
 /* ─── RESET ─── */
@@ -171,7 +176,7 @@ img, svg { display: block; max-width: 100%; }
 
 button, input, textarea, select { font: inherit; color: inherit; }
 
-::selection { background: var(--terracotta-light); color: var(--ink); }
+::selection { background: var(--teal-light); color: var(--ink); }
 
 :focus-visible {
   outline: 2px solid var(--terracotta);
@@ -291,7 +296,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--teal);
 }
 
 .eyebrow-muted,
@@ -327,7 +332,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--teal);
 }
 
 .section-title { font-family: var(--font-display); font-size: 34px; line-height: 1.15; }
@@ -680,7 +685,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   color: inherit;
   transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
-.open-space-card:hover { border-top-color: var(--terracotta); background: var(--paper-hover); }
+.open-space-card:hover { border-top-color: var(--teal); background: var(--paper-hover); }
 .open-space-card:active { background: var(--paper-hover); }
 
 .open-space-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1178,72 +1183,28 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
 /* ─── EDITORIAL LANDING: photo collage, portrait cards, craft index ─── */
-.hero--editorial { min-height: auto; padding: 120px 0 64px; }
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 56px;
-  align-items: start;
+/* HERO: one column over a workshop photograph. The veil is canvas-tinted,
+   strong under the text, easing off to the right so the photo carries the
+   colour. Teal is the complementary supporting accent. */
+.hero--photo { min-height: 96dvh; display: flex; align-items: center; padding: 150px 0 120px; overflow: hidden; isolation: isolate; }
+.hero-photo-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero-photo-bg img { object-fit: cover; object-position: 72% center; }
+.hero-photo-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--canvas) 94%, transparent) 0%, color-mix(in srgb, var(--canvas) 80%, transparent) 44%, color-mix(in srgb, var(--canvas) 42%, transparent) 74%, color-mix(in srgb, var(--canvas) 58%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--canvas) 55%, transparent) 0%, transparent 28%, transparent 68%, var(--canvas) 100%);
 }
-.hero-copy h1 { font-size: clamp(44px, 5.4vw, 68px); text-align: left; max-width: 14ch; }
-.hero-copy h1 em { font-style: italic; color: var(--terracotta); }
-.hero-copy .hero-subtitle { text-align: left; margin-top: 16px; }
-.hero-copy .hero-actions { justify-content: flex-start; margin-top: 28px; }
-.hero-kicker {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--terracotta-deep);
-  background: var(--terracotta-light); border: 1px solid var(--border-strong);
-  padding: 8px 14px; border-radius: var(--r-sm); margin-bottom: 20px;
-}
+.hero-photo-inner { max-width: 760px; }
+.hero-photo-inner h1 { font-family: var(--font-display); font-size: clamp(46px, 6.2vw, 78px); line-height: 1.02; letter-spacing: -0.015em; max-width: 15ch; }
+.hero-photo-inner h1 em { font-style: italic; color: var(--terracotta); }
+.hero-photo-inner .hero-subtitle { font-size: 19px; margin-top: 22px; }
+.hero-photo-inner .hero-actions { justify-content: flex-start; margin-top: 32px; }
+.hero-microcopy { margin-top: 18px; font-size: 13px; color: var(--dust); }
+.hero-kicker { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); background: var(--teal-light); border: 1px solid var(--border-strong); padding: 8px 14px; border-radius: var(--r-sm); margin-bottom: 24px; }
 .hero-kicker-mark { width: 26px; height: 22px; }
-/* Honest reassurance instead of a row of stock faces over a claim that three
-   named Spaces "already live here". If those Spaces are real, link to them. */
-.hero-points {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  margin: 30px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.hero-points li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--dust);
-}
-.hero-points li::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--sage);
-  flex-shrink: 0;
-}
 
-/* HERO PANEL: one aligned product preview, no photos, no overlap */
-.hero-panel { background: var(--paper-raised); border: 1px solid var(--border-strong); border-radius: var(--r-card); box-shadow: var(--shadow-md); overflow: hidden; text-align: left; }
-.hero-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 20px 14px; }
-.hero-panel-space { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dust); margin-bottom: 6px; }
-.hero-panel-title { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.25; }
-.hero-panel-tabs { display: flex; gap: 2px; flex-wrap: wrap; padding: 0 14px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.hero-panel-tabs span { padding: 10px 11px; font-size: 13px; color: var(--dust); }
-.hero-panel-tabs span.active { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--terracotta); }
-.hero-panel-tasks { list-style: none; margin: 0; padding: 14px 14px 4px; display: grid; gap: 8px; }
-.hero-panel-tasks li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 12px; font-size: 13px; }
-.hero-panel-task-status { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
-.hero-panel-task-status.done { color: var(--sage); }
-.hero-panel-task-status.doing { color: var(--terracotta-deep); }
-.hero-panel-task-status.queued { color: var(--dust); }
-.hero-panel-code { margin: 12px 14px 14px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--canvas-warm); overflow: hidden; }
-.hero-panel-code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; color: var(--dust); }
-.hero-panel-branch { color: var(--terracotta-deep); background: var(--terracotta-light); border-radius: var(--r-sm); padding: 2px 8px; white-space: nowrap; }
-.hero-panel-code pre { margin: 0; padding: 12px 14px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65; color: var(--ink); overflow-x: auto; }
-.hero-panel-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px 16px; }
-
-/* /* CRAFT INDEX */
 .craft-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
 .craft-sticky { position: sticky; top: 96px; }
 .craft-photo { position: relative; border-radius: var(--r-card); overflow: hidden; aspect-ratio: 4/3; margin-top: 28px; box-shadow: var(--shadow-md); border: 1px solid var(--border-strong); transform: rotate(-1deg); }
@@ -1257,7 +1218,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 .craft-row:last-child { border-bottom: 1px solid var(--border); }
 .craft-row:hover { background: var(--paper); padding-left: 16px; }
-.craft-num { font-family: var(--font-mono); font-size: 13px; color: var(--terracotta); padding-top: 4px; }
+.craft-num { font-family: var(--font-mono); font-size: 13px; color: var(--teal); padding-top: 4px; }
 .craft-row h3 { font-size: 21px; margin-bottom: 6px; }
 .craft-row p { font-size: 14px; color: var(--dust); max-width: 52ch; }
 
@@ -1283,7 +1244,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   text-align: left;
 }
 .faq-q:hover { color: var(--terracotta); }
-.faq-chev { color: var(--terracotta); flex-shrink: 0; transition: transform var(--dur-base) var(--ease-out); }
+.faq-chev { color: var(--teal); flex-shrink: 0; transition: transform var(--dur-base) var(--ease-out); }
 .faq-item[data-open="true"] .faq-chev { transform: rotate(45deg); }
 .faq-a-wrap {
   display: grid;
@@ -1706,14 +1667,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
   .auth-left, .auth-art { display: none; }
   .open-spaces-grid,
   .craft-grid,
-  .hero-grid,
   .personas-grid,
   .workspace-tasks-grid { grid-template-columns: 1fr; }
   .personas-grid > div:first-child { grid-column: span 1; }
   .craft-sticky { position: static; }
   .hero-panel-title { font-size: 18px; }
   .hero h1 { font-size: 44px; }
-  .hero-copy h1 { text-align: left; }
   .nav-links, .product-nav-tabs { display: none; }
   .container, .dashboard, .footer-inner { width: calc(100% - 32px); }
 }

@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Cpu, GitBranch, Layers } from "lucide-react";
 import { AnimateIn } from "@/components/Animations";
 import Link from "next/link";
+import Image from "next/image";
 import OpenSpaces from "@/components/OpenSpaces";
 import ThemeToggle from "@/components/ThemeToggle";
 import { AveraLogo } from "@/components/AuthCard";
@@ -81,97 +82,44 @@ export default function LandingPage() {
 
       {/* HERO: offset editorial. Copy left, one aligned product panel right.
           Top-aligned columns, nothing overlaps, no stock photography. */}
-      <section className="hero hero--editorial">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <AnimateIn>
-              <span className="hero-kicker">
-                <svg className="hero-kicker-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                  <path d="M5 16L16 6L27 16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="16" cy="20" r="2.6" fill="currentColor" />
-                </svg>
-                For engineering teams and founders
-              </span>
-            </AnimateIn>
-            <AnimateIn delay={0.08}>
-              <h1>
-                Where technical ideas become <em>shipped products.</em>
-              </h1>
-            </AnimateIn>
-            <AnimateIn delay={0.16}>
-              <p className="hero-subtitle">
-                One home for the work itself: live roadmaps, tasks tied to your
-                GitHub repo, architecture notes, and the conversation beside them.
-              </p>
-            </AnimateIn>
-            <AnimateIn delay={0.24}>
-              <div className="hero-actions">
-                <Link href="/signup" className="btn btn-primary btn-large">
-                  Create a Space <ArrowRight size={15} />
-                </Link>
-                <Link href="#capabilities" className="btn btn-secondary btn-large">
-                  See how it works
-                </Link>
-              </div>
-            </AnimateIn>
-            <AnimateIn delay={0.32}>
-              <p className="muted-sm">Free while in beta. No card required.</p>
-              <ul className="hero-points" style={{ marginTop: 14 }}>
-                <li>Tasks tied to your GitHub repo</li>
-                <li>Chat and calls beside the work</li>
-                <li>Private by default, public when you choose</li>
-              </ul>
-            </AnimateIn>
-          </div>
-
-          <AnimateIn delay={0.2}>
-            <div className="hero-panel" role="img" aria-label="Preview of a Space workspace: sprint tasks and a code file edited from inside the Space">
-              <div className="hero-panel-head">
-                <div>
-                  <span className="hero-panel-space">Space · Atlas billing rewrite</span>
-                  <span className="hero-panel-title">Invoice schema migration sprint</span>
-                </div>
-                <span className="status-chip status-chip-green" style={{ marginBottom: 0 }}>
-                  <span className="pulse-dot" aria-hidden="true" /> Building
-                </span>
-              </div>
-              <div className="hero-panel-tabs" aria-hidden="true">
-                <span className="active">Overview</span>
-                <span>Roadmap</span>
-                <span>Tasks</span>
-                <span>Code</span>
-                <span>Activity</span>
-              </div>
-              <ul className="hero-panel-tasks">
-                <li>
-                  <span>Migrate the invoice schema</span>
-                  <span className="hero-panel-task-status done">Done</span>
-                </li>
-                <li>
-                  <span>Retry failed Stripe webhooks</span>
-                  <span className="hero-panel-task-status doing">In progress</span>
-                </li>
-                <li>
-                  <span>Backfill charges from March</span>
-                  <span className="hero-panel-task-status queued">Queued</span>
-                </li>
-              </ul>
-              <div className="hero-panel-code">
-                <div className="hero-panel-code-head">
-                  <span>src/billing/webhooks.ts</span>
-                  <span className="hero-panel-branch">feat/webhook-retries</span>
-                </div>
-                <pre>{"export async function retryCharge(charge) {\n  return queue.pushUnique(charge.id, {\n    attempt: charge.attempts + 1,\n  });\n}"}</pre>
-              </div>
-              <div className="hero-panel-foot">
-                <div className="avatar-row" aria-hidden="true">
-                  <span className="avatar avatar-sm">MR</span>
-                  <span className="avatar avatar-sm">TK</span>
-                  <span className="avatar avatar-sm">+3</span>
-                </div>
-                <span className="muted-xs">Edited in Space · 12 min ago by Mira O.</span>
-              </div>
+      <section className="hero hero--photo">
+        <div className="hero-photo-bg" aria-hidden="true">
+          <Image src="/images/hero-workshop.webp" alt="" fill priority sizes="100vw" />
+          <div className="hero-photo-veil" />
+        </div>
+        <div className="container hero-photo-inner">
+          <AnimateIn>
+            <span className="hero-kicker">
+              <svg className="hero-kicker-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M5 16L16 6L27 16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="16" cy="20" r="2.6" fill="currentColor" />
+              </svg>
+              For engineering teams and founders
+            </span>
+          </AnimateIn>
+          <AnimateIn delay={0.08}>
+            <h1>
+              Where technical ideas become <em>shipped products.</em>
+            </h1>
+          </AnimateIn>
+          <AnimateIn delay={0.16}>
+            <p className="hero-subtitle">
+              One home for the work itself: live roadmaps, tasks tied to your
+              GitHub repo, architecture notes, and the conversation beside them.
+              Connect the repo, edit code from inside the Space, and keep every
+              decision next to the tasks it was made on.
+            </p>
+          </AnimateIn>
+          <AnimateIn delay={0.24}>
+            <div className="hero-actions">
+              <Link href="/signup" className="btn btn-primary btn-large">
+                Create a Space <ArrowRight size={15} />
+              </Link>
+              <Link href="#capabilities" className="btn btn-secondary btn-large">
+                See how it works
+              </Link>
             </div>
+            <p className="hero-microcopy">Free while in beta. No card required.</p>
           </AnimateIn>
         </div>
       </section>
