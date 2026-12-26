@@ -26,7 +26,7 @@ const TYPE_LABEL: Record<ApiSpace["type"], string> = {
  * padding the section with placeholders.
  */
 export default function OpenSpaces() {
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ["discover", "spaces"],
     queryFn: () => api.discover.spaces(),
     staleTime: 60_000,
@@ -49,7 +49,10 @@ export default function OpenSpaces() {
     );
   }
 
-  // Nothing public yet: show the section heading and nothing else. No fake cards.
+  // API down, timed out, or signed out: render nothing rather than leaving
+  // skeleton cards pulsing forever on the public landing page.
+  if (isError) return null;
+
   if (spaces.length === 0) return null;
 
   return (

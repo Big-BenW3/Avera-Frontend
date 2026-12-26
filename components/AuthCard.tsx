@@ -69,8 +69,7 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
       {children}
       {footer}
       <div className="auth-trust">
-        <span>Sessions are protected with httpOnly cookies.</span>{" "}
-        <Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms</Link>
+        <span>Sessions protected with httpOnly cookies.</span>
       </div>
     </>
   );

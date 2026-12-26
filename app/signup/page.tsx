@@ -61,7 +61,7 @@ export default function SignupPage() {
           <>
             <AuthSwap prompt="Already have an account?" link="/login" label="Sign in" />
             <p className="auth-terms">
-              By signing up, you acknowledge Avera&apos;s <Link href="/privacy">Privacy Policy</Link>.
+              By signing up, you agree to the <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms of Service</Link>.
             </p>
           </>
         }

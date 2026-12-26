@@ -24,6 +24,7 @@ function cleanBody(body: RequestInit["body"]): RequestInit["body"] {
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     ...init,
+    signal: init.signal ?? AbortSignal.timeout(8000),
     // Code file saves must keep exact bytes: the generic cleaner trims and truncates strings.
     body: path.endsWith("/code/file") && init.method === "PUT" ? init.body : cleanBody(init.body),
     credentials: "include",

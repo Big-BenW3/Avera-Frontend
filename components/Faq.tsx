@@ -4,30 +4,30 @@ import { Plus } from "lucide-react";
 
 const FAQS: { q: string; a: string }[] = [
   {
-    q: "Is Avera free to use?",
-    a: "Yes, free while in beta. There is no credit card required to create a Space or invite a team.",
+    q: "How does collaborating in a Space work?",
+    a: "A Space is one room for the work: roadmap horizons (Now, Next, Later), a task board, planning notes you can promote into tasks, and an activity feed. Chat and voice or video calls sit beside the tasks they belong to, so decisions stay attached to the work instead of scrolling away in a separate app.",
   },
   {
-    q: "Can I self-host the backend?",
-    a: "Yes. Avera's backend is a self-managed Node + PostgreSQL + Redis stack designed to run on your own infrastructure, not a closed SaaS-only service.",
+    q: "Who can see my Space, and who controls who joins?",
+    a: "New Spaces are private by default. Only invited members with a role can see tasks, chat, files, and code connections. Public Spaces can be found by signed-in members, and when a Space is recruiting, people can request to join or follow it. The owner controls visibility, invites, and bans from the Team tab.",
   },
   {
-    q: "How is this different from Jira, Linear, or Notion?",
-    a: "Those tools solve one slice each: tickets, issues, or docs: and leave the rest scattered. Avera keeps a Space's purpose, roadmap, tasks, Git activity, and conversation in one context, so nothing needs to be cross-referenced by hand.",
+    q: "How does GitHub fit into collaboration?",
+    a: "Connect a repository from the Build tab with its URL and an optional fine-grained token (Contents read to browse, read and write to commit). Files then appear inside the Space: open one, edit it, and save to commit straight back to GitHub, or jump out to GitHub or github.dev for full IDE work. Disconnecting deletes the stored token from Avera.",
   },
   {
-    q: "What happens to an Idea once it's promoted?",
-    a: "Promoting an Idea creates a Space pre-seeded with that purpose. Nothing is lost: the original Idea stays linked, and the Space starts with a roadmap and task board instead of a blank page.",
+    q: "What if my team does not use GitHub?",
+    a: "Everything else works on its own. Roadmaps, tasks, planning notes, files, chat, and calls need no repository. GitHub only adds code context and in-Space editing for teams that want it.",
   },
   {
-    q: "What security does Avera use?",
-    a: "Argon2id password hashing, TOTP multi-factor authentication, httpOnly session cookies, and workspace-scoped role permissions: covered in Settings → Security for every account.",
+    q: "Do I need an account to browse or create?",
+    a: "This page, the FAQ, and the legal pages are open to everyone. Discover, Ideas, creating a Space, joining one, and chat need a free account. If you head to those while signed out, you will be asked to sign in first and returned to the page you wanted afterwards.",
   },
   {
-    q: "Does Avera have an API?",
-    a: "Yes, Spaces, tasks, and roadmap items run on a documented REST API: the same one the web app calls: so you can automate anything you can do by hand.",
+    q: "Is Avera free, and can I run it myself?",
+    a: "The hosted beta is free and needs no credit card; we run it on our own infrastructure. The frontend and backend are separate codebases, and the backend can be self-hosted with PostgreSQL and Redis (plus optional storage, calls, and AI keys) if your organisation needs that. Self-hosting is a deployment project for technical teams, not a setting in the hosted app.",
   },
-];
+]
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(null);

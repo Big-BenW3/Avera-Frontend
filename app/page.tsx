@@ -1,7 +1,6 @@
 import { ArrowRight, Check, Cpu, GitBranch, Layers } from "lucide-react";
 import { AnimateIn } from "@/components/Animations";
 import Link from "next/link";
-import Image from "next/image";
 import OpenSpaces from "@/components/OpenSpaces";
 import ThemeToggle from "@/components/ThemeToggle";
 import { AveraLogo } from "@/components/AuthCard";
@@ -72,8 +71,6 @@ export default function LandingPage() {
           <Link href="#capabilities">Capabilities</Link>
           <Link href="#personas">Who it&apos;s for</Link>
           <Link href="#faq">FAQ</Link>
-          <Link href="/discover">Discover</Link>
-          <Link href="/ideas">Ideas</Link>
         </div>
         <div className="nav-actions">
           <ThemeToggle />
@@ -82,8 +79,8 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      {/* HERO: offset editorial. Copy left, a real working photo and one
-          product card right. The card is the focal point, the photo is air. */}
+      {/* HERO: offset editorial. Copy left, one aligned product panel right.
+          Top-aligned columns, nothing overlaps, no stock photography. */}
       <section className="hero hero--editorial">
         <div className="container hero-grid">
           <div className="hero-copy">
@@ -112,83 +109,68 @@ export default function LandingPage() {
                 <Link href="/signup" className="btn btn-primary btn-large">
                   Create a Space <ArrowRight size={15} />
                 </Link>
-                <Link href="/discover" className="btn btn-secondary btn-large">
-                  Explore Spaces
+                <Link href="#capabilities" className="btn btn-secondary btn-large">
+                  See how it works
                 </Link>
               </div>
             </AnimateIn>
             <AnimateIn delay={0.32}>
-              <ul className="hero-points">
-                <li>Free while in beta</li>
-                <li>No credit card required</li>
-                <li>Code in the Space, straight from GitHub</li>
+              <p className="muted-sm">Free while in beta. No card required.</p>
+              <ul className="hero-points" style={{ marginTop: 14 }}>
+                <li>Tasks tied to your GitHub repo</li>
+                <li>Chat and calls beside the work</li>
+                <li>Private by default, public when you choose</li>
               </ul>
             </AnimateIn>
           </div>
 
-          <AnimateIn delay={0.2} className="hero-scene-wrap">
-            <div className="hero-scene">
-              <div className="hero-photo">
-                <Image
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129cdd7?q=80&w=1600&auto=format&fit=crop"
-                  alt="A team working together around a table with laptops"
-                  width={1200}
-                  height={900}
-                  priority
-                />
-                <div className="hero-photo-wash" aria-hidden="true" />
-              </div>
-              <div className="hero-photo--inset" aria-hidden="true">
-                <Image
-                  src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop"
-                  alt=""
-                  fill
-                  sizes="168px"
-                />
-              </div>
-              <div className="hero-card">
-                <div className="hero-card-head">
-                  <div>
-                    <span className="hero-card-space">Space · Atlas billing rewrite</span>
-                    <span className="hero-card-title">Invoice schema migration sprint</span>
-                  </div>
-                  <span className="hero-card-status">
-                    <span className="hero-card-dot" aria-hidden="true" /> Building
-                  </span>
+          <AnimateIn delay={0.2}>
+            <div className="hero-panel" role="img" aria-label="Preview of a Space workspace: sprint tasks and a code file edited from inside the Space">
+              <div className="hero-panel-head">
+                <div>
+                  <span className="hero-panel-space">Space · Atlas billing rewrite</span>
+                  <span className="hero-panel-title">Invoice schema migration sprint</span>
                 </div>
-                <div className="hero-card-progress">
-                  <div className="hero-card-track" role="img" aria-label="5 of 8 tasks done">
-                    <span className="hero-card-fill" />
-                  </div>
-                  <span className="hero-card-count">5 of 8</span>
-                </div>
-                <ul className="hero-card-tasks">
-                  <li>
-                    Migrate the invoice schema <em style={{ color: "var(--sage)" }}>Done</em>
-                  </li>
-                  <li>
-                    Retry failed Stripe webhooks <em>In progress</em>
-                  </li>
-                  <li>
-                    Backfill charges from March <em>Queued</em>
-                  </li>
-                </ul>
-                <div className="hero-card-foot">
-                  <div className="hero-card-people" aria-hidden="true">
-                    <span>MR</span>
-                    <span>TK</span>
-                    <span className="hero-card-more">+3</span>
-                  </div>
-                  <span className="hero-card-note">Updated 12 min ago by Mira O.</span>
-                </div>
+                <span className="status-chip status-chip-green" style={{ marginBottom: 0 }}>
+                  <span className="pulse-dot" aria-hidden="true" /> Building
+                </span>
               </div>
-              <p className="hero-caption">
-                <svg className="hero-caption-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                  <path d="M5 16L16 6L27 16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="16" cy="20" r="2.6" fill="currentColor" />
-                </svg>
-                Purpose, tasks, code, and talk in one room, not six tabs.
-              </p>
+              <div className="hero-panel-tabs" aria-hidden="true">
+                <span className="active">Overview</span>
+                <span>Roadmap</span>
+                <span>Tasks</span>
+                <span>Code</span>
+                <span>Activity</span>
+              </div>
+              <ul className="hero-panel-tasks">
+                <li>
+                  <span>Migrate the invoice schema</span>
+                  <span className="hero-panel-task-status done">Done</span>
+                </li>
+                <li>
+                  <span>Retry failed Stripe webhooks</span>
+                  <span className="hero-panel-task-status doing">In progress</span>
+                </li>
+                <li>
+                  <span>Backfill charges from March</span>
+                  <span className="hero-panel-task-status queued">Queued</span>
+                </li>
+              </ul>
+              <div className="hero-panel-code">
+                <div className="hero-panel-code-head">
+                  <span>src/billing/webhooks.ts</span>
+                  <span className="hero-panel-branch">feat/webhook-retries</span>
+                </div>
+                <pre>{"export async function retryCharge(charge) {\n  return queue.pushUnique(charge.id, {\n    attempt: charge.attempts + 1,\n  });\n}"}</pre>
+              </div>
+              <div className="hero-panel-foot">
+                <div className="avatar-row" aria-hidden="true">
+                  <span className="avatar avatar-sm">MR</span>
+                  <span className="avatar avatar-sm">TK</span>
+                  <span className="avatar avatar-sm">+3</span>
+                </div>
+                <span className="muted-xs">Edited in Space · 12 min ago by Mira O.</span>
+              </div>
             </div>
           </AnimateIn>
         </div>
