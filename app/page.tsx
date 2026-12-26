@@ -120,7 +120,7 @@ export default function LandingPage() {
                 See how it works
               </Link>
             </div>
-            <p className="hero-microcopy">Free while in beta. No card required.</p>
+            <p className="hero-microcopy"><Check size={13} aria-hidden="true" /> Free while in beta. No card required.</p>
           </AnimateIn>
         </div>
       </section>
