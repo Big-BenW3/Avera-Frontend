@@ -35,16 +35,26 @@ export default function OnboardingPage() {
       // Persist onboarding: role becomes bio context, interests become skills.
       const me = await api.auth.me().catch(() => null);
       if (me) {
-        const skills = interests.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 20);
+        const skills = interests
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .slice(0, 20);
         await api.auth.updateProfile({
           displayName: me.user.displayName,
-          ...(role ? { bio: `Here to ${role}. ${interests.trim()}`.slice(0, 500) } : {}),
+          ...(role
+            ? { bio: `Here to ${role}. ${interests.trim()}`.slice(0, 500) }
+            : {}),
           ...(skills.length ? { skills } : {}),
         });
       }
       router.push("/discover");
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not save onboarding. You can continue anyway.");
+      setError(
+        e instanceof ApiError
+          ? e.message
+          : "Could not save onboarding. You can continue anyway.",
+      );
       router.push("/discover");
     } finally {
       setSaving(false);
@@ -52,7 +62,7 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="auth-layout">
+    <div className="auth-layout onboarding-layout">
       <div className="auth-art">
         <Link href="/" aria-label="Avera home">
           <AveraLogo />
@@ -60,10 +70,18 @@ export default function OnboardingPage() {
         <div>
           <div className="eyebrow mb-12">Step {step} of 3</div>
           <h1 className="auth-title">
-            {step === 1 ? "What is your primary engineering role?" : step === 2 ? "What technologies & domains do you build in?" : "Developer workspace ready."}
+            {step === 1
+              ? "What’s your primary role?"
+              : step === 2
+                ? "Select your technical focus."
+                : "Your workspace is ready."}
           </h1>
           <p className="auth-subtitle mt-12" style={{ maxWidth: "34ch" }}>
-            {step === 1 ? "Select your focus to tailor sprint views, roadmap filters, and team invitations." : step === 2 ? "Add your core stack to highlight relevant Spaces, architecture specs, and open issues." : "Your profile is configured. You can start building immediately."}
+            {step === 1
+              ? "Select your focus to tailor sprint views, roadmap filters, and team invitations."
+              : step === 2
+                ? "Add your core stack to highlight relevant Spaces, architecture specs, and open issues."
+                : "Your profile is configured. You can start building immediately."}
           </p>
         </div>
         <div className="steps-bar">
@@ -94,7 +112,9 @@ export default function OnboardingPage() {
           )}
           {step === 2 && (
             <div className="field">
-              <label htmlFor="interests">Core stack & interests (comma separated: saved to profile)</label>
+              <label htmlFor="interests">
+                Core stack & interests (comma separated: saved to profile)
+              </label>
               <textarea
                 id="interests"
                 className="input input-textarea"
@@ -106,20 +126,28 @@ export default function OnboardingPage() {
           )}
           {step === 3 && (
             <div className="onboarding-promise">
-              <div className="eyebrow-muted-tight">WORKSPACE READY</div>
-              <h2 className="mono-title mt-12 mb-12">Built for high-velocity execution.</h2>
+              <div className="eyebrow-muted-tight">Workspace ready</div>
+              <h2 className="mono-title mt-12 mb-12">
+                Your workspace is ready.
+              </h2>
               <p className="muted-body">
-                Manage Git integrations, sprint milestones, and LiveKit rooms from your Space dashboard.
+                Manage Git integrations, sprint milestones, and LiveKit rooms
+                from your Space dashboard.
               </p>
             </div>
           )}
-          {error ? <p role="alert" className="form-error">{error}</p> : null}
+          {error ? (
+            <p role="alert" className="form-error">
+              {error}
+            </p>
+          ) : null}
           <button
             className="btn btn-primary btn-large onboarding-next"
             onClick={handleNext}
             disabled={saving}
           >
-            {step === 3 ? (saving ? "Saving…" : "Enter Avera") : "Continue"} <ArrowRight size={14} />
+            {step === 3 ? (saving ? "Saving…" : "Enter Avera") : "Continue"}{" "}
+            <ArrowRight size={14} />
           </button>
         </AnimateIn>
       </div>

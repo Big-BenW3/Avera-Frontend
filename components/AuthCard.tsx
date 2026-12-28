@@ -1,22 +1,29 @@
 "use client";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import { ArrowRight, Code2, Eye, EyeOff } from "lucide-react";
 
-export function AveraLogo({ center = false, size = 18 }: { center?: boolean; size?: number }) {
+export function AveraLogo({
+  center = false,
+  size = 18,
+}: {
+  center?: boolean;
+  size?: number;
+}) {
   return (
     <div className={`avera-logo${center ? " avera-logo-center" : ""}`}>
       <span className="avera-mark" aria-hidden="true">
-        <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* HouseMark: roof line over a hearth dot, drawn in the tile color */}
-          <path d="M5 16L16 6L27 16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M9 21.5V26h14v-4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" />
-          <circle cx="16" cy="19.5" r="2.4" fill="currentColor" />
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 32 32"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M6 27 15 5h4l7 22h-5l-5-16-6 16H6Z" fill="currentColor" />
         </svg>
       </span>
-      <span className="avera-word">
-        Avera<span className="avera-dot">.</span>
-      </span>
+      <span className="avera-word">avera</span>
     </div>
   );
 }
@@ -36,21 +43,39 @@ export function AuthSplit({
   blurb?: string;
 }) {
   return (
-    <div className="auth-layout">
-      <div className="auth-art">
+    <div className="auth-layout auth">
+      <div className="auth-art auth-story">
         <Link href="/" aria-label="Avera home" className="auth-mural-logo">
           <AveraLogo />
         </Link>
         {headline ? (
           <div className="auth-mural-copy">
-            {eyebrow ? <div className="auth-mural-eyebrow">{eyebrow}</div> : null}
-            <h2 className="auth-mural-title">{headline}</h2>
-            {blurb ? <p className="auth-mural-blurb">{blurb}</p> : null}
+            <h2 className="auth-mural-title">
+              Bring the team
+              <br />
+              and the work
+              <br />
+              into focus.
+            </h2>
+            <p className="auth-mural-blurb">
+              One workspace for project planning, engineering collaboration, and
+              delivery.
+            </p>
+            <div className="auth-proof">
+              <div className="row">
+                <Code2 size={18} />
+                <strong>Built for the way development teams work.</strong>
+              </div>
+              <p>
+                Plan the release. Keep code and design in context. Give every
+                contributor a clear next step.
+              </p>
+            </div>
           </div>
         ) : null}
-        <div className="auth-scene" aria-hidden="true" />
-        <p className="auth-mural-foot">Built for engineering teams and technical founders.</p>
-        <div className="seam-edge" aria-hidden="true" />
+        <p className="auth-mural-foot">
+          Built for engineering, product, and design.
+        </p>
       </div>
       <div className="auth-right">{children}</div>
     </div>
@@ -58,7 +83,17 @@ export function AuthSplit({
 }
 
 /** The right-hand form column of an auth screen. */
-export function AuthShell({ title, subtitle, children, footer }: { title: string; subtitle: string; children: ReactNode; footer?: ReactNode }) {
+export function AuthShell({
+  title,
+  subtitle,
+  children,
+  footer,
+}: {
+  title: string;
+  subtitle: string;
+  children: ReactNode;
+  footer?: ReactNode;
+}) {
   return (
     <>
       <Link href="/" aria-label="Avera home">
@@ -69,17 +104,26 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
       {children}
       {footer}
       <div className="auth-trust">
-        <span>Sessions protected with httpOnly cookies.</span>
+        <span>Your team&apos;s work, connected.</span>
       </div>
     </>
   );
 }
 
-
 export function PasswordField({
-  id, label, value, onChange, placeholder = "At least 12 characters", autoComplete,
+  id,
+  label,
+  value,
+  onChange,
+  placeholder = "At least 12 characters",
+  autoComplete,
 }: {
-  id: string; label: string; value: string; onChange: (v: string) => void; placeholder?: string; autoComplete?: string;
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  autoComplete?: string;
 }) {
   const [show, setShow] = useState(false);
   const score = passwordScore(value);
@@ -87,7 +131,14 @@ export function PasswordField({
     <div className="field">
       <div className="field-row">
         <label htmlFor={id}>{label}</label>
-        {value ? <span className={`strength-pill strength-${score.label.toLowerCase()}`}><span className="strength-dot" />{score.label}</span> : null}
+        {value ? (
+          <span
+            className={`strength-pill strength-${score.label.toLowerCase()}`}
+          >
+            <span className="strength-dot" />
+            {score.label}
+          </span>
+        ) : null}
       </div>
       <div className="input-adorn">
         <input
@@ -146,7 +197,15 @@ export function OAuthRow() {
   );
 }
 
-export function AuthSwap({ prompt, link, label }: { prompt: string; link: string; label: string }) {
+export function AuthSwap({
+  prompt,
+  link,
+  label,
+}: {
+  prompt: string;
+  link: string;
+  label: string;
+}) {
   return (
     <p className="auth-swap">
       {prompt} <Link href={link}>{label}</Link>
@@ -154,11 +213,22 @@ export function AuthSwap({ prompt, link, label }: { prompt: string; link: string
   );
 }
 
-export function SubmitButton({ loading, idle, pending }: { loading: boolean; idle: ReactNode; pending: string }) {
+export function SubmitButton({
+  loading,
+  idle,
+  pending,
+}: {
+  loading: boolean;
+  idle: ReactNode;
+  pending: string;
+}) {
   return (
-    <button type="submit" className="btn btn-primary btn-large btn-cta" disabled={loading}>
+    <button
+      type="submit"
+      className="btn btn-primary btn-large btn-cta"
+      disabled={loading}
+    >
       {loading ? pending : idle} <ArrowRight size={15} />
     </button>
   );
 }
-

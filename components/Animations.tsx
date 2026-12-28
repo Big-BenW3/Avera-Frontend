@@ -26,10 +26,14 @@ export function AnimateIn({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 1, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-      transition={{ duration: dur.slow, ease: ease.out, delay }}
+      transition={{
+        duration: dur.slow,
+        ease: ease.out,
+        delay: Math.min(delay, 0.12),
+      }}
     >
       {children}
     </motion.div>

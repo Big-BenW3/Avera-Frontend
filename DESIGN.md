@@ -1,52 +1,41 @@
-# Design System: Avera: Minimal White and Blue (rebuilt)
+# Avera design system
 
-## 1. Visual Theme & Atmosphere
-A warm, optimistic collaboration studio: milk-cream air, one ripe persimmon voice, honey + sage + blush support. Density 4 (balanced daily-app breathing room), variance 5 (offset asymmetric marketing surfaces, predictable friendly app interiors), motion 5 (gentle rise + drift, never performative). The mood is a sunlit workshop: real photography, hand-drawn house marks, tape and paper textures. Chrome recedes, people and work lead.
+The approved HTML prototype in this task is the visual reference for the engineering workspace. This replaces the earlier warm/serif direction.
 
-## 2. Color Palette & Roles
-- **White Canvas** (#FFFFFF): Primary page background, minimal and airy
-- **Mist Panel** (#F7FAFF): Raised panels, code and inset surfaces on white
-- **Navy Ink** (#0F1E33): Primary text and headlines
-- **Slate Dust** (#54677F): Secondary text, descriptions, metadata (holds 4.5:1 on white)
-- **Action Blue** (#2563EB): THE single action colour: primary pill buttons (white label holds 5.2:1), links, focus rings, active states. Legacy token name --terracotta now holds blue values.
-- **Deep Blue** (#1D4ED8): Hover and emphasis for action blue
-- **Blue Wash** (#E3EDFF): Tints for active chips, kickers, focus rings
-- **Sky Support** (#0369A1, tint #E0F2FE): Complementary brightener for eyebrows, counters, and highlights, used sparingly beside action blue
-- **Sage** (#15803D): Success, live, and complete states only
-- **Dark theme:** deep navy (#0A1120 canvas, #101C33 panels), action blue brightens to #6EA8FF so text and fills both hold contrast. Never brown, never pure black.
-- **Banned:** pure black, neon, gradient buttons, second warm accent voices
+## Foundations
 
-## 3. Typography Rules
-- **Display:** Newsreader (self-hosted variable serif, 400 to 700): headlines and page titles, tight leading, controlled scale. Italic emphasis in persimmon for one phrase max. Newsreader stands in for Instrument Serif because the variable file is already self-hosted with zero build-time network dependency.
-- **Body:** Plus Jakarta Sans (400 to 700, self-hosted): relaxed leading (1.6), 65ch max measure, Espresso Ink or Warm Dust
-- **Mono accents:** DM Mono ONLY for eyebrows, labels, timestamps, metrics: never body or headlines
-- **Banned:** Inter, Roboto, Arial as primary UI type. Cold grotesques banned everywhere. Serif stays in headlines and page titles: data, tables, and task rows use sans and mono, never serif.
-- **Theme switching:** `lib/theme.tsx` is the single owner. An inline script in `app/layout.tsx` sets the dataset before first paint from the stored choice, then the OS preference, then light. Toggles, other tabs (storage event), and OS changes all stay in step. Switching swaps CSS variables only, so it is instant. The toggle icon is CSS driven from the dataset, so it can never flash the wrong glyph.
+- Typography: locally hosted Plus Jakarta Sans. Sans-serif page titles, compact labels, clear weight hierarchy. DM Mono is retained for code; Newsreader is no longer the interface's display voice.
+- Light: canvas `#f6f8fb`, surface `#ffffff`, ink `#1c293e`, border `#e2e8f0`, action blue `#174ee8`.
+- Dark: canvas `#101722`, surface `#172130`, ink `#e3eaf5`, border `#2a3548`. Blue controls use `#2861ed`; text accents brighten for contrast.
+- Restrained 9–12px corners, minimal shadow, 12–14px interface copy, 30px application titles. Forms keep labels above controls.
+- Theme state remains owned by `lib/theme.tsx`; the prepaint script, cross-tab updates, and operating-system preference remain intact.
 
-## 4. Component Stylings
-- **Logo:** Persimmon tile with wayfinder mark + `Avera` serif wordmark + persimmon dot. Top-left on mural auth, top-left in app nav
-- **Auth:** Seamless blend: photographic/CSS mural left (dawn wash, sun disc, hills, floating idea cards), form right. A gradient veil dissolves the mural into the milk canvas. NO dividing line, NO card, NO border between the two: one continuous room
-- **Photography:** Real Unsplash workshop/studio/portrait photography via `next/image`. Warm, human, slightly imperfect: never stock-smiling. Tape, rotation (±3deg), and paper borders make photos feel pinned, not placed
-- **Illustration:** One hand-drawn HouseMark SVG (roof + hearth dot) woven through hero, tape strip, collab notes. Stroke-based, persimmon, slightly rotated: never geometric-perfect
-- **Inputs:** 12px radius, warm paper fill, barely-there warm border; label above (mono 11px uppercase), error below in Deep Persimmon. Focus: 3px persimmon-wash ring
-- **Buttons:** Primary = persimmon, 14px radius, white label, warm lift shadow; arrow nudges 2px on hover. Secondary = transparent with warm border. No pills, no neon
-- **Cards:** Warm paper, 18px radius, warm border, layered warm shadow. Hover = -2 to -4px lift only
-- **Landing structure (never centered-SaaS):** offset hero (copy left, photo collage right) → tape strip → photo story → staggered portraits → numbered craft index w/ sticky photo → collab collage + note → photo testimonials → photographic CTA. No 3-equal-anything anywhere
-- **Loaders:** Skeletal shimmer in warm tones. No circular spinners
-- **Empty states:** Composed guidance (title + what-to-do-next), never bare "No data"
+## Public experience
 
-## 5. Layout Principles
-- Auth: seamless 1.05fr/1fr blend, mural dissolves into form via gradient veil; mobile collapses to form-only (mural hidden below 768px)
-- Landing: offset asymmetric grids (hero 1fr/1.1fr, story 1fr/1fr, craft 0.9fr/1.1fr, collab 1fr/1.1fr); stagger middle portrait +28px; sticky craft photo; all collapse to one column below 768px
-- App pages: max-width shell, warm friendly panels, 18px radii, 24px desktop / 16px mobile gutters
-- No overlapping elements except intentional collage layering (photos, tape, floating cards: every layer owns its zone)
-- Grid-first; full-height sections use `min-h-[100dvh]`, never `h-screen`
+The hero photograph fills the entire width of the page without a rounded card. Navigation puts the logo at the left, section links in the center, and account actions at the right. Mobile navigation uses a second row for the section links.
 
-## 6. Motion & Interaction
-- Default easing `cubic-bezier(.16, 1, .3, 1)` (gentle expo-out). Hover = small lift only
-- Friendly entrance: fadeUp 20px + fade, staggered 40–80ms (waterfall reveal, never instant lists)
-- Perpetual micro-motion: mural sun drifts (16s), idea cards bob (7s), tape strip slides (28s), Space card floats. Hardware-accelerated transform/opacity only
-- `prefers-reduced-motion`: all loops and entrances disabled
+The second section is a four-stage, scroll-driven story: propose, scope, build, release. Its illustrative screens stack as the visitor scrolls. Stage buttons provide direct access. Reduced-motion and short-viewport modes provide instant/manual transitions instead of a long animated sequence.
 
-## 7. Anti-Patterns (Banned)
-No emojis anywhere (lucide icons only). No Inter. No pure black. No neon/outer glows. No gradient buttons or gradient headline text. No custom mouse cursors. No centered SaaS hero. No CSS-only laptop mockups. No blob-circle "collaboration visuals". No 3-equal-card rows. No generic names (John Doe, Acme, Nexus). No fake round stats. No AI copy clichés (Elevate, Seamless, Unleash, Next-Gen). No filler text ("Scroll to explore", scroll arrows, bouncing chevrons). Body text minimum 14px. Touch targets minimum 44px. Photography must be real (Unsplash `images.unsplash.com`, configured in `next.config.ts`): never broken links, never grey placeholders.
+The hero uses `/images/engineering-office.jpg`. Account and onboarding pages use the distinct `/images/blue-architecture.jpg`. Source credits are in `public/images/CREDITS.md`. These assets and all fonts are local; no external image hotlinks are required.
+
+## Product experience
+
+A persistent project sidebar and workspace toolbar replace the former top-only navigation. Mobile navigation is a dismissible drawer. Projects use horizontal section navigation that wraps instead of forcing a horizontal scrollbar.
+
+The overview, project cards, proposals, saved proposals, detail conversations, inbox, calls, assistant, profiles, settings, notifications, and search share the same surfaces and hierarchy. Project contents use live API resources. Invented prototype project members, release metrics, and activity are not injected into real accounts.
+
+Tutorials are accessible from the sidebar and the overview. Six lessons save their step progress locally. Project-specific tutorial actions first ask the user to choose a real project, preserving the requested section.
+
+## Motion and states
+
+Hero entrances are sequenced once, with restrained transform/opacity motion. Scroll-story transforms run in requestAnimationFrame and clean up listeners. Routine app entries are brief and do not hide content while waiting for an intersection callback. Respect `prefers-reduced-motion` throughout.
+
+Use loading skeletons, recoverable errors with retry controls, purposeful empty states, disabled pending actions, and concise confirmation messages. Dialogs lock background scrolling, trap focus, close with Escape, and restore focus to the trigger.
+
+Scrollbar tracks and rounded thumbs use theme-specific colors. Only intentional regions, such as conversations, code, long dialogs, and the page itself, should scroll.
+
+## Stylesheet ownership
+
+- `app/globals.css`: existing utility and specialized integration styles, retained for compatibility.
+- `app/prototype.css`: approved prototype visual rules, with local asset paths and no embedded media.
+- `app/redesign.css`: production component integration, legacy token aliases, responsive corrections, and production states. Keep live component adjustments here rather than editing generated prototype rules.

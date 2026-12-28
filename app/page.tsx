@@ -1,247 +1,288 @@
-import { ArrowRight, Check, Cpu, GitBranch, Layers } from "lucide-react";
-import { AnimateIn } from "@/components/Animations";
 import Link from "next/link";
-import Image from "next/image";
-import OpenSpaces from "@/components/OpenSpaces";
-import ThemeToggle from "@/components/ThemeToggle";
-import { AveraLogo } from "@/components/AuthCard";
-import Faq from "@/components/Faq";
-
-const CAPABILITIES = [
-  {
-    n: "01",
-    title: "Unified Project Spaces",
-    body: "Purpose, architecture specs, sprint tasks, roadmap, and conversation live in one context instead of six fragmented tools.",
-  },
-  {
-    n: "02",
-    title: "Milestones That Actually Ship",
-    body: "Ideas promote into durable Spaces the moment there is a technical plan. Roadmaps roll up into Now, Next, and Later horizons.",
-  },
-  {
-    n: "03",
-    title: "In-Context Developer Collaboration",
-    body: "Durable chat, files, and LiveKit video rooms sit directly beside the code and tasks they belong to.",
-  },
-  {
-    n: "04",
-    title: "Git & Toolchain Integrations",
-    body: "Connect a GitHub repo, browse its files, and commit edits without leaving the Space. Figma links and deploy state sit beside the tasks they belong to.",
-  },
-  {
-    n: "05",
-    title: "AI Architecture & Task Breakdown",
-    body: "Queue technical planning interviews, generate schemas, and break down complex specs into actionable sprint items.",
-  },
-  {
-    n: "06",
-    title: "Zero-Compromise Security",
-    body: "Self-managed Argon2id hashing, TOTP multi-factor authentication, secure cookie sessions, and strict workspace RBAC.",
-  },
-];
-
-const PERSONAS = [
-  {
-    role: "Founders & Tech Leads",
-    headline: "System vision meets execution.",
-    copy: "Keep technical architecture, roadmap milestones, and team permissions aligned without status meeting overhead.",
-    icon: <Cpu size={20} />,
-  },
-  {
-    role: "Core Engineers",
-    headline: "High-signal issue tracking.",
-    copy: "Sprint tasks, Git repository linkages, and planning notes with zero fluff and full keyboard ergonomics.",
-    icon: <GitBranch size={20} />,
-  },
-  {
-    role: "Product & Architecture",
-    headline: "Specs that never go stale.",
-    copy: "Connect Figma frames, RFC planning notes, and live discussions directly to the tasks implementing them.",
-    icon: <Layers size={20} />,
-  },
-];
-
-export default function LandingPage() {
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  Code2,
+  Flag,
+  Layers,
+  Lock,
+  MessageSquare,
+  Plus,
+  Users,
+} from "lucide-react";
+import { PublicNav } from "@/components/PublicNav";
+import { DeliveryMap } from "@/components/WorkflowPreview";
+import { ScrollWorkflow } from "@/components/ScrollWorkflow";
+import { learningUnits } from "@/lib/tutorials";
+export default function HomePage() {
   return (
     <>
-      <nav className="nav">
-        <Link href="/" className="nav-logo">
-          <AveraLogo size={18} />
-        </Link>
-        <div className="nav-links">
-          <Link href="#capabilities">Capabilities</Link>
-          <Link href="#personas">Who it&apos;s for</Link>
-          <Link href="#faq">FAQ</Link>
-        </div>
-        <div className="nav-actions">
-          <ThemeToggle />
-          <Link href="/login" className="btn btn-ghost btn-sm">Sign in</Link>
-          <Link href="/signup" className="btn btn-primary btn-sm">Start Building</Link>
-        </div>
-      </nav>
-
-      {/* HERO: offset editorial. Copy left, one aligned product panel right.
-          Top-aligned columns, nothing overlaps, no stock photography. */}
-      <section className="hero hero--photo">
-        <div className="hero-photo-bg" aria-hidden="true">
-          <Image src="/images/hero-workshop.webp" alt="" fill priority sizes="100vw" />
-          <div className="hero-photo-veil" />
-        </div>
-        <div className="container hero-photo-inner">
-          <AnimateIn>
-            <span className="hero-kicker">
-              <svg className="hero-kicker-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <path d="M5 16L16 6L27 16" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="16" cy="20" r="2.6" fill="currentColor" />
-              </svg>
-              For engineering teams and founders
-            </span>
-          </AnimateIn>
-          <AnimateIn delay={0.08}>
-            <h1>
-              <span className="hero-line">Where technical ideas</span>
-              <span className="hero-line">
-                become <em>shipped products.</em>
-              </span>
-            </h1>
-          </AnimateIn>
-          <AnimateIn delay={0.16}>
-            <p className="hero-subtitle">
-              A calm space for working together: plan together, talk beside
-              the tasks, and always know what is happening and what comes next.
-            </p>
-          </AnimateIn>
-          <AnimateIn delay={0.24}>
-            <div className="hero-actions">
-              <Link href="/signup" className="btn btn-primary btn-large">
-                Create a Space <ArrowRight size={16} />
-              </Link>
-              <Link href="#capabilities" className="btn btn-secondary btn-large">
-                See how it works
-              </Link>
-            </div>
-            <p className="hero-microcopy"><Check size={13} aria-hidden="true" /> Free while in beta. No card required.</p>
-          </AnimateIn>
-        </div>
-      </section>
-
-      {/* CAPABILITIES SECTION */}
-      <section className="section craft" id="capabilities">
-        <div className="container craft-grid">
-          <div className="craft-sticky">
-            <AnimateIn>
-              <div className="section-kicker mb-12">ENGINEERING CAPABILITIES</div>
-            </AnimateIn>
-            <AnimateIn delay={0.1}>
-              <h2 className="section-title mb-16">
-                Purpose-built for speed, clarity, and zero developer bloat.
-              </h2>
-            </AnimateIn>
-            <AnimateIn delay={0.2}>
-              <p className="section-desc mb-24">
-                Jira is too slow, Slack loses context, and docs rot. Avera organizes technical
-                momentum into high-density Spaces where code, specs, and team execution meet.
+      <PublicNav />
+      <main className="landing landing-wide">
+        <section className="landing-hero photo-hero">
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <div style={{ marginBottom: 23 }}>
+                <span className="tag">
+                  For engineering, product, and design teams
+                </span>
+              </div>
+              <h1>
+                Great teams.
+                <br />
+                Focused work.
+                <br />
+                Better releases.
+              </h1>
+              <p>
+                Bring your roadmap, code, design, and conversations into one
+                workspace. Give your team the context to move together.
               </p>
-            </AnimateIn>
+              <div className="row wrap">
+                <Link href="/signup" className="btn primary">
+                  <Plus size={17} />
+                  Create your workspace
+                </Link>
+                <Link className="btn secondary-hero" href="/discover">
+                  <Layers size={17} />
+                  Explore the product
+                </Link>
+              </div>
+              <p className="hero-assurance">
+                From the first technical proposal to the next production
+                release.
+              </p>
+            </div>
+            <DeliveryMap />
           </div>
-          <div className="craft-rows">
-            {CAPABILITIES.map((row, i) => (
-              <AnimateIn key={row.n} delay={0.05 * (i + 1)}>
-                <div className="craft-row">
-                  <span className="craft-num">{row.n}</span>
-                  <div>
-                    <h3>{row.title}</h3>
-                    <p>{row.body}</p>
+        </section>
+        <div className="landing-body">
+          <div className="hero-footnote">
+            <span>
+              <Flag size={15} />
+              Clear ownership
+            </span>
+            <span>
+              <Code2 size={15} />
+              Connected engineering context
+            </span>
+            <span>
+              <Users size={15} />
+              One shared project workspace
+            </span>
+          </div>
+          <ScrollWorkflow />
+          <section className="landing-section">
+            <div className="section-intro">
+              <h2>
+                Keep the work connected.
+                <br />
+                Keep the team focused.
+              </h2>
+              <p>
+                Less time finding the latest update. More time making the next
+                useful change.
+              </p>
+            </div>
+            <div className="feature-workbench">
+              <div className="feature-copy">
+                <h3>The decision behind the task belongs with the task.</h3>
+                <p>
+                  Scope changes, design feedback, and implementation details
+                  should stay with the project they belong to.
+                </p>
+                <ul className="feature-points">
+                  <li>
+                    <Flag size={17} />
+                    Roadmaps and milestones everyone can follow
+                  </li>
+                  <li>
+                    <Layers size={17} />A task board that makes ownership
+                    visible
+                  </li>
+                  <li>
+                    <MessageSquare size={17} />
+                    Project conversations with lasting context
+                  </li>
+                  <li>
+                    <Lock size={17} />
+                    Member roles and project visibility controls
+                  </li>
+                </ul>
+                <Link className="btn soft" href="/spaces">
+                  Explore a project
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+              <div className="decision-log">
+                <div className="decision-item">
+                  <div className="row">
+                    <span className="avatar a1">ML</span>
+                    <strong>Product decision</strong>
+                    <span className="tag green">Agreed</span>
                   </div>
+                  <p>
+                    Keep the first-run flow to a single project objective.
+                    Introduce optional setup after the first task.
+                  </p>
+                  <span className="small">
+                    Illustrative project / Project intake
+                  </span>
                 </div>
-              </AnimateIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHO IT'S FOR (PERSONAS) */}
-      <section className="section" id="personas">
-        <div className="container">
-          <AnimateIn>
-            <div className="section-kicker center mb-12">WHO IT&apos;S FOR</div>
-          </AnimateIn>
-          <AnimateIn delay={0.1}>
-            <h2 className="section-title center mb-48">Built for technical operators.</h2>
-          </AnimateIn>
-          <div className="personas-grid">
-            {PERSONAS.map((card, i) => (
-              <AnimateIn key={card.role} delay={0.08 * (i + 1)}>
-                <article className="tech-persona-card">
-                  <div className="tech-persona-icon">{card.icon}</div>
-                  <div className="tech-persona-role">{card.role}</div>
-                  <h3 className="tech-persona-title">{card.headline}</h3>
-                  <p className="tech-persona-copy">{card.copy}</p>
-                </article>
-              </AnimateIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* LIVE SPACES FROM API */}
-      <OpenSpaces />
-
-      {/* FAQ */}
-      <section className="section faq-section" id="faq">
-        <div className="container">
-          <AnimateIn>
-            <div className="section-kicker center mb-12">FAQ</div>
-          </AnimateIn>
-          <AnimateIn delay={0.1}>
-            <h2 className="section-title center mb-48">Questions, answered plainly.</h2>
-          </AnimateIn>
-          <Faq />
-        </div>
-      </section>
-
-      {/* CTA SECTION */}
-      <section className="cta-section">
-        <div className="container">
-          <AnimateIn>
-            <div className="cta-tech-card">
-              <div className="cta-tech-kicker">START SHIPPING</div>
-              <h2>Ready to build what actually matters?</h2>
-              <p>Spin up your first engineering Space in seconds. Free during preview.</p>
-              <form className="cta-form" action="/signup" method="get">
-                <input
-                  className="input"
-                  type="email"
-                  name="email"
-                  placeholder="name@company.com"
-                  aria-label="Email address"
-                  required
-                />
-                <button type="submit" className="btn btn-primary">Create a Space</button>
-              </form>
-              <div className="cta-trust">
-                <span><Check size={13} /> Free during beta</span>
-                <span><Check size={13} /> No credit card required</span>
-                <span><Check size={13} /> Complete data ownership</span>
+                <div className="decision-item">
+                  <div className="row">
+                    <Code2 size={18} />
+                    <strong>Engineering handoff</strong>
+                    <span className="tag purple">Ready</span>
+                  </div>
+                  <p>
+                    The API contract and component reference are attached to the
+                    implementation task.
+                  </p>
+                  <Link className="text-link" href="/spaces?tab=tasks">
+                    Open your task boards
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
               </div>
             </div>
-          </AnimateIn>
+            <div className="integration-strip">
+              <div>
+                <h3>Your tools, in the project context.</h3>
+                <p>
+                  Bring repository, design, and meeting references into the same
+                  workspace.
+                </p>
+              </div>
+              <div className="row wrap">
+                <Link href="/spaces?tab=build" className="btn">
+                  <Code2 size={17} />
+                  GitHub
+                </Link>
+                <Link href="/spaces?tab=design" className="btn">
+                  <Layers size={17} />
+                  Figma
+                </Link>
+                <Link href="/inbox?tab=calls" className="btn">
+                  <Users size={17} />
+                  Team calls
+                </Link>
+              </div>
+            </div>
+          </section>
+          <section className="landing-section learning-landing">
+            <div>
+              <h2>
+                Get your team moving
+                <br />
+                in a few clear steps.
+              </h2>
+              <p>
+                Short, practical tutorials for setting up a project, planning a
+                sprint, and working with your team. Pick a lesson and try the
+                workflow yourself.
+              </p>
+              <Link href="/tutorials" className="btn primary">
+                <BookOpen size={17} />
+                Explore all tutorials
+              </Link>
+            </div>
+            <div>
+              {learningUnits.slice(0, 3).map((u) => (
+                <Link
+                  href={`/tutorials/${u.id}`}
+                  className="lesson-teaser"
+                  key={u.id}
+                >
+                  <span className="play-circle">
+                    <BookOpen size={18} />
+                  </span>
+                  <div>
+                    <h3>{u.title}</h3>
+                    <p>{u.time} · Interactive walkthrough</p>
+                  </div>
+                  <ArrowRight size={18} />
+                </Link>
+              ))}
+            </div>
+          </section>
+          <section className="landing-section faq-layout" id="faq">
+            <div className="faq-intro">
+              <h2>
+                A few questions,
+                <br />
+                answered.
+              </h2>
+              <p>
+                How Avera fits into a development team&apos;s day-to-day work.
+              </p>
+              <Link className="text-link" href="/tutorials">
+                Start with a tutorial
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div>
+              {[
+                [
+                  "Who is Avera designed for?",
+                  "Development teams working across engineering, product, and design. Each project gives everyone a shared place for planning, technical references, tasks, and the conversations behind the work.",
+                ],
+                [
+                  "How does a project workspace work?",
+                  "Each project groups its objective, roadmap, task board, planning notes, repository, design files, team, and activity. Move between sections while keeping the same project context.",
+                ],
+                [
+                  "Does Avera replace GitHub or Figma?",
+                  "Keep your existing tools close to the project plan. Connect a repository in Build or add design references in Design, alongside your tasks and discussions.",
+                ],
+                [
+                  "Can a project be private?",
+                  "Yes. Choose project visibility during setup and manage the project’s members and invitations from its Team tab.",
+                ],
+                [
+                  "Is there a dark theme?",
+                  "Yes. Use the theme control in the lower-right corner. Your choice is remembered in this browser.",
+                ],
+                [
+                  "Where should my team start?",
+                  "Follow the workspace tutorial, create a project with a shared objective, invite your team, and add the first milestone and tasks.",
+                ],
+              ].map(([q, a], i) => (
+                <details className="faq-item" key={q} open={i === 0}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+          <section className="landing-cta">
+            <div>
+              <h2>
+                Give your next release
+                <br />a clearer workspace.
+              </h2>
+              <p>
+                Bring the team, the plan, and the engineering context together.
+              </p>
+            </div>
+            <Link className="btn" href="/signup">
+              <Plus size={17} />
+              Create your workspace
+            </Link>
+          </section>
+          <footer className="footer">
+            <span>
+              © {new Date().getFullYear()} Avera. Built for development teams.
+            </span>
+            <div className="row wrap">
+              <Link href="/tutorials">Tutorials</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
+            </div>
+          </footer>
         </div>
-      </section>
-
-      <footer className="footer">
-        <div className="footer-inner">
-          <div className="footer-left">&copy; 2026 Avera. Engineered for builders.</div>
-          <div className="footer-links">
-            <Link href="/discover">Discover</Link>
-            <Link href="/ideas">Ideas</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/login">Sign in</Link>
-            <Link href="/signup">Sign up</Link>
-          </div>
-        </div>
-      </footer>
+      </main>
     </>
   );
 }

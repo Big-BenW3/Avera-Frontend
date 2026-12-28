@@ -7,8 +7,23 @@ import { AnimateIn } from "@/components/Animations";
 import { ProductNav } from "@/components/ProductNav";
 import { isEmail } from "@/lib/validate";
 
-const TYPES = ["startup", "open_source", "hackathon", "client_project", "experiment", "personal"] as const;
-const CATEGORIES = ["Developer Tools", "AI & Machine Learning", "Infrastructure", "Fintech & Web3", "Open Source", "Security", "SaaS"];
+const TYPES = [
+  "startup",
+  "open_source",
+  "hackathon",
+  "client_project",
+  "experiment",
+  "personal",
+] as const;
+const CATEGORIES = [
+  "Developer Tools",
+  "AI & Machine Learning",
+  "Infrastructure",
+  "Fintech & Web3",
+  "Open Source",
+  "Security",
+  "SaaS",
+];
 
 export default function CreateSpacePage() {
   const router = useRouter();
@@ -42,7 +57,9 @@ export default function CreateSpacePage() {
       return;
     }
     if (inviteEmail.trim() && !isEmail(inviteEmail.trim())) {
-      setError("That invite address doesn't look right. Fix it or leave it blank.");
+      setError(
+        "That invite address doesn't look right. Fix it or leave it blank.",
+      );
       return;
     }
     setError(null);
@@ -60,12 +77,16 @@ export default function CreateSpacePage() {
         try {
           await api.spaces.invite(space.slug, { email: inviteEmail.trim() });
         } catch {
-          setError("Space created, but the invite email failed: resend it from the Team tab.");
+          setError(
+            "Space created, but the invite email failed: resend it from the Team tab.",
+          );
         }
       }
       router.push(`/spaces/${space.slug}`);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not create this Space.");
+      setError(
+        e instanceof ApiError ? e.message : "Could not create this Space.",
+      );
     } finally {
       setLoading(false);
     }
@@ -77,7 +98,10 @@ export default function CreateSpacePage() {
 
       <div className="dashboard">
         <AnimateIn>
-          <button className="btn btn-ghost btn-back" onClick={() => router.back()}>
+          <button
+            className="btn btn-ghost btn-back"
+            onClick={() => router.back()}
+          >
             <ArrowLeft size={14} /> Back
           </button>
         </AnimateIn>
@@ -86,20 +110,22 @@ export default function CreateSpacePage() {
           <div>
             <AnimateIn delay={0.1}>
               <div className="panel">
-                <div className="eyebrow-muted-tight mb-16">Create Space · Step {step} of 3</div>
+                <div className="eyebrow-muted-tight mb-16">
+                  Create project · Step {step} of 3
+                </div>
                 <h1 className="mono-title mb-12">
                   {step === 1
-                    ? "Initialize a new project Space."
+                    ? "Start with the basics."
                     : step === 2
-                    ? "Define project scope and roadmap goals."
-                    : "Invite core contributors."}
+                      ? "What are you here to build?"
+                      : "Add your project team."}
                 </h1>
                 <p className="muted-body mb-24">
                   {step === 1
                     ? "A Space unifies architecture specs, sprint tasks, Git repositories, and real-time team collaboration."
                     : step === 2
-                    ? "A concise mission statement helps contributors understand technical priorities and deliverable targets."
-                    : "Add initial team members now or share an invite link later from the Space dashboard."}
+                      ? "A concise mission statement helps contributors understand technical priorities and deliverable targets."
+                      : "Add initial team members now or share an invite link later from the Space dashboard."}
                 </p>
 
                 {step === 1 && (
@@ -123,7 +149,11 @@ export default function CreateSpacePage() {
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
                       >
-                        {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                        {CATEGORIES.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
                       </select>
                     </div>
                     <div className="field">
@@ -134,7 +164,13 @@ export default function CreateSpacePage() {
                         value={type}
                         onChange={(e) => setType(e.target.value as typeof type)}
                       >
-                        {TYPES.map((t) => <option key={t} value={t}>{t.replace("_", " ").replace(/^./, (c) => c.toUpperCase())}</option>)}
+                        {TYPES.map((t) => (
+                          <option key={t} value={t}>
+                            {t
+                              .replace("_", " ")
+                              .replace(/^./, (c) => c.toUpperCase())}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
@@ -143,7 +179,9 @@ export default function CreateSpacePage() {
                 {step === 2 && (
                   <div className="stack stack-16">
                     <div className="field">
-                      <label htmlFor="space-purpose">A one-sentence purpose (10+ characters)</label>
+                      <label htmlFor="space-purpose">
+                        A one-sentence purpose (10+ characters)
+                      </label>
                       <textarea
                         id="space-purpose"
                         className="input input-textarea"
@@ -154,15 +192,23 @@ export default function CreateSpacePage() {
                       />
                     </div>
                     <div className="field">
-                      <label htmlFor="space-visibility">Who should see this?</label>
+                      <label htmlFor="space-visibility">
+                        Who should see this?
+                      </label>
                       <select
                         id="space-visibility"
                         className="select"
                         value={visibility}
-                        onChange={(e) => setVisibility(e.target.value as "public" | "private")}
+                        onChange={(e) =>
+                          setVisibility(e.target.value as "public" | "private")
+                        }
                       >
-                        <option value="private">Private: invite people with intention</option>
-                        <option value="public">Public: open to thoughtful collaborators</option>
+                        <option value="private">
+                          Private: invite people with intention
+                        </option>
+                        <option value="public">
+                          Public: open to thoughtful collaborators
+                        </option>
                       </select>
                     </div>
                   </div>
@@ -171,7 +217,9 @@ export default function CreateSpacePage() {
                 {step === 3 && (
                   <div className="stack stack-16">
                     <div className="field">
-                      <label htmlFor="space-invite">Invite by email (optional)</label>
+                      <label htmlFor="space-invite">
+                        Invite by email (optional)
+                      </label>
                       <input
                         className="input"
                         id="space-invite"
@@ -181,22 +229,47 @@ export default function CreateSpacePage() {
                         placeholder="teammate@example.com"
                       />
                     </div>
-                    <div className="onboarding-promise" style={{ border: "1px solid var(--border)", padding: "24px" }}>
-                      <div className="eyebrow-muted-tight mb-12">First invitation</div>
-                      <h2 className="mono-xl mb-8">Begin by yourself if you need to.</h2>
+                    <div
+                      className="onboarding-promise"
+                      style={{
+                        border: "1px solid var(--border)",
+                        padding: "24px",
+                      }}
+                    >
+                      <div className="eyebrow-muted-tight mb-12">
+                        First invitation
+                      </div>
+                      <h2 className="mono-xl mb-8">
+                        Invite your team when you’re ready.
+                      </h2>
                       <p className="muted-md">
-                        You can send invites later. The Space is ready to hold your first thought.
+                        You can send invites later. The Space is ready to hold
+                        your first thought.
                       </p>
                     </div>
                   </div>
                 )}
 
-                {error ? <p role="alert" className="form-error">{error}</p> : null}
-                {createdSlug ? <p style={{ fontSize: 13 }}>Created: opening /spaces/{createdSlug}…</p> : null}
+                {error ? (
+                  <p role="alert" className="form-error">
+                    {error}
+                  </p>
+                ) : null}
+                {createdSlug ? (
+                  <p style={{ fontSize: 13 }}>
+                    Created: opening /spaces/{createdSlug}…
+                  </p>
+                ) : null}
 
                 <div className="row-12 mt-24">
                   {step > 1 && (
-                    <button className="btn" onClick={() => { setError(null); setStep(step - 1); }}>
+                    <button
+                      className="btn"
+                      onClick={() => {
+                        setError(null);
+                        setStep(step - 1);
+                      }}
+                    >
                       <ArrowLeft size={14} /> Back
                     </button>
                   )}
@@ -205,8 +278,13 @@ export default function CreateSpacePage() {
                       Continue <ArrowRight size={14} />
                     </button>
                   ) : (
-                    <button className="btn btn-primary" onClick={finish} disabled={loading}>
-                      {loading ? "Creating..." : "Create Space"} <ArrowRight size={14} />
+                    <button
+                      className="btn btn-primary"
+                      onClick={finish}
+                      disabled={loading}
+                    >
+                      {loading ? "Creating..." : "Create Space"}{" "}
+                      <ArrowRight size={14} />
                     </button>
                   )}
                 </div>
@@ -223,12 +301,18 @@ export default function CreateSpacePage() {
           <div>
             <AnimateIn delay={0.2}>
               <div className="panel">
-                <div className="eyebrow-muted-tight mb-16">What is a Space?</div>
+                <div className="eyebrow-muted-tight mb-16">
+                  What is a Space?
+                </div>
                 <p className="muted-body mb-16">
-                  A Space is a dedicated room for one meaningful project. It holds the purpose, the people, the tasks, the conversation, and the progress: all in one place.
+                  A Space is a dedicated room for one meaningful project. It
+                  holds the purpose, the people, the tasks, the conversation,
+                  and the progress: all in one place.
                 </p>
                 <p className="muted-body">
-                  Think of it as a shared home for your idea. No context-switching. No scattered tools. Just the work and the people who care about it.
+                  Think of it as a shared home for your idea. No
+                  context-switching. No scattered tools. Just the work and the
+                  people who care about it.
                 </p>
               </div>
             </AnimateIn>

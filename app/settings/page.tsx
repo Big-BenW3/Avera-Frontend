@@ -1,213 +1,399 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Bell, Bot, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import {
+  Bell,
+  Code2,
+  Palette,
+  ShieldCheck,
+  Sparkles,
+  User,
+} from "lucide-react";
 import { api, ApiError } from "@/lib/api";
-import { AnimateIn } from "@/components/Animations";
+import { useMe } from "@/lib/auth";
 import { ProductNav } from "@/components/ProductNav";
 import { FieldError } from "@/components/Modal";
-
+import ThemeToggle from "@/components/ThemeToggle";
+import { toast } from "@/components/Toast";
+const tabs = [
+  ["general", "General"],
+  ["notifications", "Notifications"],
+  ["ai", "AI & memory"],
+  ["privacy", "Privacy & safety"],
+  ["integrations", "Integrations"],
+];
 export default function SettingsPage() {
-  const [states, setStates] = useState(() => {
-    try {
-      const raw = localStorage.getItem("avera-settings");
-      if (raw) return { weekly: true, mentions: true, ai: true, memory: false, ...JSON.parse(raw) };
-    } catch {}
-    return {
+  const { user } = useMe();
+  const [active, setActive] = useState("general"),
+    [states, setStates] = useState({
       weekly: true,
       mentions: true,
       ai: true,
       memory: false,
-    };
-  });
-  const [notifications, setNotifications] = useState<Array<{ id: string; kind: string; readAt?: string | null }>>([]);
-  const [mfaUrl, setMfaUrl] = useState<string | null>(null);
-  const [mfaCode, setMfaCode] = useState("");
-  const [mfaMessage, setMfaMessage] = useState<string | null>(null);
-  const [blockId, setBlockId] = useState("");
-  const [blockMessage, setBlockMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const flip = (key: keyof typeof states) => {
+    }),
+    [error, setError] = useState<string | null>(null),
+    [mfaUrl, setMfaUrl] = useState<string | null>(null),
+    [mfaCode, setMfaCode] = useState(""),
+    [mfaMessage, setMfaMessage] = useState<string | null>(null),
+    [blockId, setBlockId] = useState(""),
+    [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const tab = new URLSearchParams(location.search).get("tab");
+    if (tabs.some(([k]) => k === tab)) setActive(tab!);
+    try {
+      const stored = JSON.parse(localStorage.getItem("avera-settings") || "{}");
+      setStates((p) => ({
+        ...p,
+        ...Object.fromEntries(
+          Object.entries(stored).filter(
+            ([k, v]) =>
+              ["weekly", "mentions", "ai", "memory"].includes(k) &&
+              typeof v === "boolean",
+          ),
+        ),
+      }));
+    } catch {}
+  }, []);
+  function flip(key: keyof typeof states) {
     const next = { ...states, [key]: !states[key] };
     setStates(next);
     try {
       localStorage.setItem("avera-settings", JSON.stringify(next));
-    } catch {}
-  };
-
-  useEffect(() => {
-    api.notifications.list().then(({ items }) => setNotifications(items)).catch(() => {});
-  }, []);
-
-  async function markAll() {
-    try {
-      await api.notifications.markAll();
-      setNotifications(notifications.map((n) => ({ ...n, readAt: new Date().toISOString() })));
-    } catch {}
-  }
-
-  async function enrollMfa() {
-    setError(null);
-    setMfaMessage(null);
-    try {
-      const { otpauthUrl } = await api.auth.mfaEnroll();
-      setMfaUrl(otpauthUrl);
-      setMfaMessage("Scan the otpauth URL in your authenticator, then confirm below.");
-    } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Could not start MFA enrollment.");
+      toast("Preference saved on this device.");
+    } catch {
+      setError("This browser couldn’t remember your preference.");
     }
   }
-
-  async function confirmMfa() {
+  async function enroll() {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await api.auth.mfaEnroll();
+      setMfaUrl(result.otpauthUrl);
+      setMfaMessage(
+        "Add this setup address to your authenticator, then enter its six-digit code.",
+      );
+    } catch (e) {
+      setError(
+        e instanceof ApiError ? e.message : "Could not start two-factor setup.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function confirm(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
     setError(null);
     try {
       await api.auth.mfaConfirm(mfaCode.replace(/\s/g, ""));
-      setMfaMessage("Two-factor authentication is enabled.");
       setMfaUrl(null);
       setMfaCode("");
+      setMfaMessage("Two-factor authentication is enabled.");
+      toast("Two-factor authentication enabled.");
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "That code did not work.");
+      setError(
+        e instanceof ApiError
+          ? e.message
+          : "That code didn’t work. Please try again.",
+      );
+    } finally {
+      setBusy(false);
     }
   }
-
-  async function block() {
-    if (!blockId.trim()) return;
-    setBlockMessage(null);
+  async function block(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
     try {
       await api.users.block(blockId.trim());
-      setBlockMessage(`Blocked ${blockId.trim()}.`);
       setBlockId("");
+      toast("Person blocked.");
     } catch (e) {
-      setBlockMessage(e instanceof ApiError ? e.message : "Could not block this user.");
+      setError(
+        e instanceof ApiError ? e.message : "Could not block this person.",
+      );
+    } finally {
+      setBusy(false);
     }
   }
-
+  const toggle = (
+    label: string,
+    key: keyof typeof states,
+    description: string,
+  ) => (
+    <div className="setting">
+      <div>
+        <strong>{label}</strong>
+        <p>{description}</p>
+      </div>
+      <button
+        className={`toggle${states[key] ? " on" : ""}`}
+        role="switch"
+        aria-checked={states[key]}
+        aria-label={label}
+        onClick={() => flip(key)}
+      />
+    </div>
+  );
   return (
     <>
       <ProductNav />
-
-      <div className="settings-layout">
-        <AnimateIn>
-          <div className="settings-header">
-            <div className="eyebrow">Make Avera feel like yours</div>
-            <h1 className="mono-display mb-8">Settings with a little care.</h1>
-            <p className="muted-md">Control your focus, privacy, and the kind of help you want to invite in.</p>
+      <main className="app-content">
+        <div className="page-head">
+          <div>
+            <h1>Workspace settings</h1>
+            <p>
+              Manage your account, notifications, integrations, and security.
+            </p>
           </div>
-        </AnimateIn>
-
-        <AnimateIn delay={0.1}>
-          <div className="settings-section">
-            <div className="settings-title">
-              <Bell size={16} /> Notification rhythm
-            </div>
-            <div className="setting-item">
-              <div>
-                <div className="setting-label">Weekly pulse</div>
-                <div className="setting-desc">A single note about the people and Spaces you care about.</div>
-              </div>
+        </div>
+        <div className="settings-grid">
+          <nav
+            className="stack"
+            style={{ alignContent: "start", gap: 3 }}
+            aria-label="Settings categories"
+          >
+            {tabs.map(([key, title]) => (
               <button
-                className={`toggle ${states.weekly ? "on" : ""}`}
-                onClick={() => flip("weekly")}
-                aria-pressed={states.weekly}
-                aria-label="Toggle weekly pulse"
-              />
-            </div>
-            <div className="setting-item">
-              <div>
-                <div className="setting-label">Mentions and invites</div>
-                <div className="setting-desc">Stay close when someone is waiting for your voice.</div>
-              </div>
-              <button
-                className={`toggle ${states.mentions ? "on" : ""}`}
-                onClick={() => flip("mentions")}
-                aria-pressed={states.mentions}
-                aria-label="Toggle mentions and invites"
-              />
-            </div>
-            <div className="setting-item">
-              <div>
-                <div className="setting-label">Inbox ({notifications.filter((n) => !n.readAt).length} unread)</div>
-                <div className="setting-desc">Latest server notifications.</div>
-              </div>
-              <button className="btn btn-sm" onClick={markAll}>Mark all read</button>
-            </div>
-            {notifications.slice(0, 5).map((n) => (
-              <div key={n.id} className="setting-item">
-                <div className="setting-desc">{n.kind} {n.readAt ? "· read" : "· unread"}</div>
-                {!n.readAt ? <button className="btn btn-sm" onClick={() => api.notifications.markRead(n.id).catch(() => {})}>Mark read</button> : null}
-              </div>
+                key={key}
+                className={`navlink${active === key ? " active" : ""}`}
+                aria-pressed={active === key}
+                onClick={() => {
+                  setActive(key);
+                  setError(null);
+                  history.replaceState(null, "", "?tab=" + key);
+                }}
+              >
+                {title}
+              </button>
             ))}
-          </div>
-        </AnimateIn>
-
-        <AnimateIn delay={0.2}>
-          <div className="settings-section">
-            <div className="settings-title">
-              <Bot size={16} /> How Avera helps
-            </div>
-            <div className="setting-item">
-              <div>
-                <div className="setting-label">Avera assist</div>
-                <div className="setting-desc">Allow AI to suggest a small next step from Space context.</div>
-              </div>
-              <button
-                className={`toggle ${states.ai ? "on" : ""}`}
-                onClick={() => flip("ai")}
-                aria-pressed={states.ai}
-                aria-label="Toggle Avera assist"
-              />
-            </div>
-            <div className="setting-item">
-              <div>
-                <div className="setting-label">Project Memory</div>
-                <div className="setting-desc">Let a Space remember planning notes and decisions; chat and DMs stay out.</div>
-              </div>
-              <button
-                className={`toggle ${states.memory ? "on" : ""}`}
-                onClick={() => flip("memory")}
-                aria-pressed={states.memory}
-                aria-label="Toggle project memory"
-              />
-            </div>
-          </div>
-        </AnimateIn>
-
-        <AnimateIn delay={0.3}>
-          <div className="settings-section">
-            <div className="settings-title">
-              <ShieldCheck size={16} /> Safety and boundaries
-            </div>
+          </nav>
+          <section className="panel">
             <FieldError message={error} />
-            {mfaMessage ? <p style={{ fontSize: 13 }}>{mfaMessage}</p> : null}
-            {mfaUrl ? (
+            {active === "general" ? (
               <>
-                <p className="setting-desc" style={{ wordBreak: "break-all" }}>{mfaUrl}</p>
-                <div className="row-8">
-                  <input className="input" value={mfaCode} onChange={(e) => setMfaCode(e.target.value)} placeholder="6-digit code" aria-label="MFA code" />
-                  <button className="btn btn-primary" onClick={confirmMfa}>Confirm</button>
+                <h3>Personal information</h3>
+                <div className="setting">
+                  <div>
+                    <strong>{user?.displayName || "Your profile"}</strong>
+                    <p>{user?.email}</p>
+                  </div>
+                  <Link className="btn" href="/profile">
+                    <User size={15} />
+                    Edit profile
+                  </Link>
+                </div>
+                <div className="setting">
+                  <div>
+                    <strong>Appearance</strong>
+                    <p>
+                      Choose light or dark. Your preference stays in sync across
+                      tabs.
+                    </p>
+                  </div>
+                  <ThemeToggle />
+                </div>
+                <div className="setting">
+                  <div>
+                    <strong>Learn the workspace</strong>
+                    <p>
+                      Short walkthroughs for planning, collaboration, and
+                      delivery.
+                    </p>
+                  </div>
+                  <Link className="btn" href="/tutorials">
+                    View tutorials
+                  </Link>
+                </div>
+              </>
+            ) : active === "notifications" ? (
+              <>
+                <h3 className="row">
+                  <Bell size={18} />
+                  Your notification rhythm
+                </h3>
+                {toggle(
+                  "Weekly pulse",
+                  "weekly",
+                  "Your preferred weekly summary rhythm on this device.",
+                )}
+                {toggle(
+                  "Mentions and invites",
+                  "mentions",
+                  "Your preferred notification behavior on this device.",
+                )}
+                <div className="setting">
+                  <div>
+                    <strong>Your notifications</strong>
+                    <p>Review project updates and mark them as read.</p>
+                  </div>
+                  <Link className="btn" href="/notifications">
+                    Open notifications
+                  </Link>
+                </div>
+              </>
+            ) : active === "ai" ? (
+              <>
+                <h3 className="row">
+                  <Sparkles size={18} />
+                  AI assistance preferences
+                </h3>
+                {toggle(
+                  "Avera assist",
+                  "ai",
+                  "Your preferred assistant setting on this device.",
+                )}
+                {toggle(
+                  "Project memory",
+                  "memory",
+                  "Your preferred use of previous project context.",
+                )}
+                <div className="quiet-box" style={{ marginTop: 24 }}>
+                  <h3>You stay in charge.</h3>
+                  <p>
+                    Review assistant suggestions before turning them into work.
+                    Project-specific source access is managed within each
+                    project.
+                  </p>
+                  <Link className="btn" href="/inbox?tab=assist">
+                    Open engineering assist
+                  </Link>
+                </div>
+              </>
+            ) : active === "privacy" ? (
+              <>
+                <h3 className="row">
+                  <ShieldCheck size={18} />
+                  Privacy & safety
+                </h3>
+                <div className="setting">
+                  <div>
+                    <strong>Two-factor authentication</strong>
+                    <p>
+                      Add a second verification step with an authenticator app.
+                    </p>
+                  </div>
+                  {!mfaUrl && (
+                    <button className="btn" disabled={busy} onClick={enroll}>
+                      {busy ? "Starting…" : "Set up"}
+                    </button>
+                  )}
+                </div>
+                {mfaMessage && (
+                  <p className="form-notice" role="status">
+                    {mfaMessage}
+                  </p>
+                )}
+                {mfaUrl && (
+                  <form onSubmit={confirm}>
+                    <div className="field">
+                      <label htmlFor="mfa-setup-address">
+                        Authenticator setup address
+                      </label>
+                      <textarea
+                        id="mfa-setup-address"
+                        value={mfaUrl}
+                        readOnly
+                        rows={3}
+                      />
+                    </div>
+                    <div className="field">
+                      <label htmlFor="verify-mfa">
+                        Six-digit verification code
+                      </label>
+                      <input
+                        id="verify-mfa"
+                        className="input"
+                        value={mfaCode}
+                        onChange={(e) => setMfaCode(e.target.value)}
+                        required
+                        pattern="[0-9]{6}"
+                        inputMode="numeric"
+                        maxLength={6}
+                      />
+                    </div>
+                    <button
+                      className="btn primary"
+                      disabled={busy}
+                      type="submit"
+                    >
+                      {busy ? "Verifying…" : "Verify code"}
+                    </button>
+                  </form>
+                )}
+                <form onSubmit={block} style={{ marginTop: 28 }}>
+                  <div className="field">
+                    <label htmlFor="block-person">
+                      Block a person by user ID
+                    </label>
+                    <input
+                      className="input"
+                      id="block-person"
+                      value={blockId}
+                      onChange={(e) => setBlockId(e.target.value)}
+                      required
+                      placeholder="User ID"
+                    />
+                  </div>
+                  <button
+                    className="btn"
+                    disabled={busy || !blockId.trim()}
+                    type="submit"
+                  >
+                    Block person
+                  </button>
+                </form>
+                <div className="setting">
+                  <Link href="/privacy" className="text-link">
+                    Read the privacy policy
+                  </Link>
                 </div>
               </>
             ) : (
-              <button className="btn btn-block" onClick={enrollMfa}>Enable two-factor (TOTP)</button>
+              <>
+                <h3>Connect the tools you work with.</h3>
+                {[
+                  [
+                    "GitHub",
+                    "Repositories, branches, pull requests, and code.",
+                    "build",
+                    Code2,
+                  ],
+                  [
+                    "Figma",
+                    "Design files and the thinking behind them.",
+                    "design",
+                    Palette,
+                  ],
+                ].map(([name, desc, tab, Icon]) => {
+                  const Symbol = Icon as typeof Code2;
+                  return (
+                    <div className="setting" key={String(name)}>
+                      <div className="row">
+                        <span className="project-icon">
+                          <Symbol size={22} />
+                        </span>
+                        <div>
+                          <strong>{String(name)}</strong>
+                          <p>{String(desc)}</p>
+                        </div>
+                      </div>
+                      <Link className="btn" href={`/spaces?tab=${tab}`}>
+                        Choose project
+                      </Link>
+                    </div>
+                  );
+                })}
+                <p className="small" style={{ marginTop: 18 }}>
+                  Connections belong to a project. Choose the project before
+                  managing its integration.
+                </p>
+              </>
             )}
-            <div className="row-8" style={{ marginTop: 12 }}>
-              <input className="input" style={{ flex: 1 }} value={blockId} onChange={(e) => setBlockId(e.target.value)} placeholder="User UUID to block…" aria-label="User id to block" />
-              <button className="btn" onClick={block}>Block</button>
-            </div>
-            {blockMessage ? <p style={{ fontSize: 13 }}>{blockMessage}</p> : null}
-          </div>
-        </AnimateIn>
-
-        <AnimateIn delay={0.4}>
-          <div className="panel settings-privacy">
-            <div className="eyebrow-muted-tight mb-12">Your data, held with intention</div>
-            <h2 className="mono-xl mb-12">Privacy should feel clear.</h2>
-            <p className="muted-body">
-              Avera keeps account controls straightforward. Your sensitive provider keys never live in the browser, and session cookies are scoped as tightly as possible.
-            </p>
-          </div>
-        </AnimateIn>
-      </div>
+          </section>
+        </div>
+      </main>
     </>
   );
 }

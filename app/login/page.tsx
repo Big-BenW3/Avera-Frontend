@@ -6,7 +6,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError } from "@/lib/api";
 import { useSession } from "@/lib/auth";
 import { isEmail, safeNextPath } from "@/lib/validate";
-import { AuthShell, AuthSplit, AuthSwap, OAuthRow, PasswordField, SubmitButton } from "@/components/AuthCard";
+import {
+  AuthShell,
+  AuthSplit,
+  AuthSwap,
+  OAuthRow,
+  PasswordField,
+  SubmitButton,
+} from "@/components/AuthCard";
 
 /**
  * Reads ?reset=1, which the forgot-password flow sets once the new password is
@@ -55,7 +62,11 @@ export default function LoginPage() {
         router.push(nextPath());
       }
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Invalid credentials. Please try again.");
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Invalid credentials. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -67,11 +78,18 @@ export default function LoginPage() {
     setLoading(true);
     setError("");
     try {
-      const res = await api.auth.mfaVerify({ ticket: mfaTicket, code: mfaCode.replace(/\s/g, "") });
+      const res = await api.auth.mfaVerify({
+        ticket: mfaTicket,
+        code: mfaCode.replace(/\s/g, ""),
+      });
       signedIn(res.user);
       router.push(nextPath());
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "That code did not work. Please try again.");
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "That code did not work. Please try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -84,7 +102,10 @@ export default function LoginPage() {
         headline="One more step before you're in."
         blurb="Six digits from your authenticator, and you're back to the work."
       >
-        <AuthShell title="Check your authenticator" subtitle="Enter the six-digit code to finish signing in.">
+        <AuthShell
+          title="Check your authenticator"
+          subtitle="Enter the six-digit code to finish signing in."
+        >
           <form className="auth-form" onSubmit={handleMfa}>
             <div className="field">
               <label htmlFor="mfa">Six-digit code</label>
@@ -99,7 +120,11 @@ export default function LoginPage() {
               />
             </div>
             {error && <div className="form-error">{error}</div>}
-            <SubmitButton loading={loading} idle="Verify" pending="Verifying..." />
+            <SubmitButton
+              loading={loading}
+              idle="Verify"
+              pending="Verifying..."
+            />
           </form>
         </AuthShell>
       </AuthSplit>
@@ -113,45 +138,63 @@ export default function LoginPage() {
       blurb="Spaces, live roadmaps, Git integrations, and team discussions in one place."
     >
       <AuthShell
-        title="Sign in to Avera"
-        subtitle="Enter your credentials to access your spaces."
-        footer={<AuthSwap prompt="New to Avera?" link="/signup" label="Create an account" />}
+        title="Welcome back."
+        subtitle="Sign in to access your team’s projects and delivery workspace."
+        footer={
+          <AuthSwap
+            prompt="New to Avera?"
+            link="/signup"
+            label="Create an account"
+          />
+        }
       >
-      <form className="auth-form" onSubmit={handleSubmit}>
-        <div className="field">
-          <label htmlFor="email">Work Email</label>
-          <div className="input-adorn">
-            <input
-              id="email"
-              type="email"
-              className="input"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              placeholder="name@company.com"
-              autoComplete="email"
-              autoFocus
-            />
-            <span className="adorn-static" aria-hidden="true"><Mail size={17} /></span>
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <div className="field">
+            <label htmlFor="email">Email address</label>
+            <div className="input-adorn">
+              <input
+                id="email"
+                type="email"
+                className="input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="name@company.com"
+                autoComplete="email"
+                autoFocus
+              />
+              <span className="adorn-static" aria-hidden="true">
+                <Mail size={17} />
+              </span>
+            </div>
           </div>
-        </div>
-        <PasswordField id="password" label="Password" value={password} onChange={setPassword} autoComplete="current-password" />
-        {/* Forgot password sits with the password field, not below the social note :
+          <PasswordField
+            id="password"
+            label="Password"
+            value={password}
+            onChange={setPassword}
+            autoComplete="current-password"
+          />
+          {/* Forgot password sits with the password field, not below the social note :
             it is the same concern, and a centred orphan between two left-aligned
             lines read as a mistake. */}
-        <div className="auth-field-foot">
-          <Link href="/forgot-password" className="auth-field-link">
-            Forgot password?
-          </Link>
-        </div>
-        <Suspense fallback={null}>
-          <ResetFlash />
-        </Suspense>
-        {error && <div className="form-error">{error}</div>}
-        <SubmitButton loading={loading} idle="Sign in" pending="Signing in..." />
-        <OAuthRow />
-      </form>
-    </AuthShell>
+          <div className="auth-field-foot">
+            <Link href="/forgot-password" className="auth-field-link">
+              Forgot password?
+            </Link>
+          </div>
+          <Suspense fallback={null}>
+            <ResetFlash />
+          </Suspense>
+          {error && <div className="form-error">{error}</div>}
+          <SubmitButton
+            loading={loading}
+            idle="Sign in"
+            pending="Signing in..."
+          />
+          <OAuthRow />
+        </form>
+      </AuthShell>
     </AuthSplit>
   );
 }

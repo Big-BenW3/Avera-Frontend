@@ -1,178 +1,320 @@
 "use client";
-import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { Compass, Flame, ArrowUpRight, Sparkles } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import {
+  ArrowRight,
+  Check,
+  Code2,
+  Flag,
+  Layers,
+  MessageSquare,
+  Plus,
+} from "lucide-react";
 import { api } from "@/lib/api";
-import { toIdea, toSpace, type Idea, type Space } from "@/lib/models";
-import { AnimateIn } from "@/components/Animations";
+import { toSpace } from "@/lib/models";
 import { ProductNav } from "@/components/ProductNav";
-import { SkeletonIdeaCard, SkeletonSpaceCard } from "@/components/Skeleton";
+import { ProjectCard } from "@/components/ProjectCard";
+import { TutorialBanner } from "@/components/TutorialBanner";
 import { EmptyState } from "@/components/Modal";
-
+import { SkeletonIdeaCard, SkeletonSpaceCard } from "@/components/Skeleton";
 export default function DiscoverPage() {
-  return (
-    <Suspense fallback={<DiscoverFallback />}>
-      <DiscoverInner />
-    </Suspense>
-  );
-}
-
-function DiscoverFallback() {
-  return (
-    <>
-      <ProductNav />
-      <div className="dashboard">
-        <p style={{ padding: 24, fontFamily: "var(--font-mono)" }}>Loading discovery index…</p>
-      </div>
-    </>
-  );
-}
-
-function DiscoverInner() {
-  const [ideas, setIdeas] = useState<Idea[]>([]);
-  const [spaces, setSpaces] = useState<Space[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let alive = true;
-    Promise.allSettled([api.discover.ideas(), api.discover.spaces()]).then(([ideasRes, spacesRes]) => {
-      if (!alive) return;
-      if (ideasRes.status === "fulfilled") setIdeas(ideasRes.value.items.map((i) => toIdea(i)));
-      if (spacesRes.status === "fulfilled") setSpaces(spacesRes.value.items.map((s) => toSpace(s)));
-      setLoading(false);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  const trending = [...ideas].sort((a, b) => b.interestCount - a.interestCount).slice(0, 3);
-  const totalInterest = ideas.reduce((sum, idea) => sum + idea.interestCount, 0);
-
+  const projects = useQuery({
+    queryKey: ["overview", "projects"],
+    queryFn: () => api.discover.following(),
+    retry: 1,
+  });
+  const proposals = useQuery({
+    queryKey: ["overview", "proposals"],
+    queryFn: () => api.discover.ideas(),
+    retry: 1,
+  });
+  const first = projects.data?.items[0];
+  const activity = useQuery({
+    queryKey: ["overview", "activity", first?.slug],
+    queryFn: () => api.activity.list(first!.slug),
+    enabled: !!first,
+    retry: 1,
+  });
+  const calls = useQuery({
+    queryKey: ["overview", "calls", first?.slug],
+    queryFn: () => api.calls.list(first!.slug),
+    enabled: !!first,
+    retry: 1,
+  });
   return (
     <>
       <ProductNav />
-
-      <div className="dashboard">
-        <AnimateIn>
-          <div className="dashboard-header dashboard-header-row">
-            <div>
-              <div className="eyebrow">DISCOVER</div>
-              <h1 className="dashboard-title">Engineering Projects & Spaces</h1>
-              <p className="dashboard-subtitle">
-                Explore active engineering initiatives, architecture proposals, and collaborative Spaces.
-              </p>
-            </div>
-            <Link href="/ideas" className="btn">
-              <Compass size={16} /> Browse all ideas
-            </Link>
-          </div>
-        </AnimateIn>
-
-        <AnimateIn delay={0.05}>
-          <div className="filter-row" style={{ marginBottom: 24 }}>
-            <div className="metrics-tile" style={{ minWidth: 160 }}>
-              <div className="metrics-tile-label">Live ideas</div>
-              <div className="metrics-tile-value">{loading ? "…" : ideas.length}</div>
-            </div>
-            <div className="metrics-tile" style={{ minWidth: 160 }}>
-              <div className="metrics-tile-label">Open Spaces</div>
-              <div className="metrics-tile-value">{loading ? "…" : spaces.length}</div>
-            </div>
-            <div className="metrics-tile" style={{ minWidth: 180 }}>
-              <div className="metrics-tile-label">People interested</div>
-              <div className="metrics-tile-value">{loading ? "…" : totalInterest}</div>
-            </div>
-          </div>
-        </AnimateIn>
-
-        <div className="dashboard-grid">
+      <main className="app-content">
+        <div className="page-head welcome">
           <div>
-            <AnimateIn delay={0.1}>
-              <div className="row-between" style={{ marginBottom: 16 }}>
-                <h2 className="panel-title row-8">
-                  <Flame size={18} style={{ color: "var(--terracotta)" }} /> Trending now
+            <div className="small" style={{ fontSize: 11, marginBottom: 7 }}>
+              Your team, in focus
+            </div>
+            <h1>Your engineering workspace</h1>
+            <p>Track delivery, review updates, and keep your team aligned.</p>
+          </div>
+        </div>
+        <div className="main-grid">
+          <div>
+            <section className="hero app-hero">
+              <div>
+                <h2>
+                  From backlog
+                  <br />
+                  to production.
                 </h2>
-                <Link href="/ideas" className="btn btn-ghost btn-sm">
-                  See all <ArrowUpRight size={14} />
-                </Link>
+                <p>
+                  One workspace for your team&apos;s roadmap, code, design, and
+                  delivery.
+                </p>
+                <div className="row">
+                  <Link href="/ideas" className="btn primary">
+                    <Layers size={15} />
+                    Explore proposals
+                  </Link>
+                  <Link href="/ideas?compose=1" className="btn">
+                    <Plus size={15} />
+                    New proposal
+                  </Link>
+                </div>
               </div>
-            </AnimateIn>
-
-            <div className="ideas-grid">
-              {loading ? (
-                <>
-                  <SkeletonIdeaCard />
-                  <SkeletonIdeaCard />
-                  <SkeletonIdeaCard />
-                </>
-              ) : trending.length === 0 ? (
-                <EmptyState title="Nothing trending yet" hint="Be the first to share an idea on the Ideas board." />
+              <div className="hero-art">
+                <div className="release-panel">
+                  <div className="row between">
+                    <h3>Your next release</h3>
+                    <span className="tag purple">A clear plan</span>
+                  </div>
+                  <div className="release-check">
+                    <Check size={14} />
+                    Define the objective
+                  </div>
+                  <div className="release-check">
+                    <Code2 size={14} />
+                    Connect the engineering context
+                  </div>
+                  <div className="release-check">
+                    <Flag size={14} />
+                    Track delivery together
+                  </div>
+                  <Link
+                    href="/spaces"
+                    className="text-link"
+                    style={{ fontSize: 10, marginTop: 13 }}
+                  >
+                    Open your projects
+                    <ArrowRight size={13} />
+                  </Link>
+                </div>
+              </div>
+            </section>
+            <TutorialBanner />
+            <div className="section-head">
+              <h2>Your projects</h2>
+              <Link className="text-link" href="/spaces">
+                View projects
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+            {projects.isError ? (
+              <div className="data-error" role="alert">
+                <p>Projects couldn&apos;t be loaded.</p>
+                <button
+                  className="btn btn-sm"
+                  onClick={() => projects.refetch()}
+                >
+                  Try again
+                </button>
+              </div>
+            ) : (
+              <div className="grid">
+                {projects.isLoading ? (
+                  [0, 1, 2].map((i) => <SkeletonSpaceCard key={i} />)
+                ) : projects.data?.items.length ? (
+                  projects.data.items
+                    .slice(0, 3)
+                    .map((p) => <ProjectCard key={p.id} space={toSpace(p)} />)
+                ) : (
+                  <EmptyState
+                    title="Give your next release a home."
+                    hint="Create a project to bring your team, milestones, and tasks together."
+                  />
+                )}
+              </div>
+            )}
+            <div className="section-head">
+              <h2>Proposals for review</h2>
+              <Link href="/ideas" className="text-link">
+                Explore all
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+            <div className="panel">
+              {proposals.isLoading ? (
+                <SkeletonIdeaCard />
+              ) : proposals.isError ? (
+                <div className="data-error" role="alert">
+                  <p>Proposals are unavailable.</p>
+                  <button
+                    className="btn btn-sm"
+                    onClick={() => proposals.refetch()}
+                  >
+                    Try again
+                  </button>
+                </div>
+              ) : proposals.data?.items.length ? (
+                [...proposals.data.items]
+                  .sort(
+                    (a, b) => (b.interestCount ?? 0) - (a.interestCount ?? 0),
+                  )
+                  .slice(0, 3)
+                  .map((p) => (
+                    <div className="idea-row" key={p.id}>
+                      <span className="project-icon">
+                        <Layers size={18} />
+                      </span>
+                      <Link href={`/ideas/${p.id}`} style={{ flex: 1 }}>
+                        <span className="tag">{p.category}</span>
+                        <h3>{p.title}</h3>
+                        <p>{p.body.slice(0, 140)}</p>
+                      </Link>
+                      <span className="small">
+                        {p.interestCount ?? 0} interested
+                      </span>
+                    </div>
+                  ))
               ) : (
-                trending.map((idea, i) => (
-                  <AnimateIn key={idea.id} delay={0.12 + i * 0.05}>
-                    <Link href="/ideas" className="idea-card" style={{ height: "100%" }}>
-                      <div className="idea-card-spaced status-chips">
-                        <span className="idea-card-tag">{idea.category}</span>
-                        <span className={idea.stage === "building" ? "status-chip status-chip-green" : "status-chip status-chip-orange"}>
-                          {idea.stage}
-                        </span>
-                      </div>
-                      <h3 className="idea-card-title">{idea.title}</h3>
-                      <p className="idea-card-desc">{idea.summary}</p>
-                      <div className="idea-card-meta">
-                        <span>
-                          <Sparkles size={13} /> {idea.interestCount} interested
-                        </span>
-                        <span>by {idea.author}</span>
-                      </div>
-                    </Link>
-                  </AnimateIn>
+                <EmptyState
+                  title="Start with a technical proposal."
+                  hint="Describe a problem, outline an approach, and invite your team’s review."
+                />
+              )}
+            </div>
+            <div className="section-head">
+              <h2>Engineering activity</h2>
+              {first && (
+                <Link
+                  className="text-link"
+                  href={`/spaces/${first.slug}?tab=activity`}
+                >
+                  All activity
+                  <ArrowRight size={15} />
+                </Link>
+              )}
+            </div>
+            <div className="panel">
+              {activity.data?.items?.length ? (
+                activity.data.items.slice(0, 4).map((a) => (
+                  <div className="activity" key={a.id}>
+                    <span className="project-icon">
+                      <Check size={17} />
+                    </span>
+                    <div>
+                      <strong>{a.type.replace(/[._]/g, " ")}</strong>
+                      <p>{a.entityType || "Project update"}</p>
+                      <small>
+                        {a.createdAt
+                          ? new Date(a.createdAt).toLocaleString()
+                          : "Recent activity"}
+                      </small>
+                    </div>
+                  </div>
                 ))
+              ) : (
+                <p className="small">
+                  {activity.isError
+                    ? "Recent activity couldn’t be loaded."
+                    : "Updates from your projects will appear here as the team makes progress."}
+                </p>
               )}
             </div>
           </div>
-
-          <aside>
-            <AnimateIn delay={0.15}>
-              <div className="panel panel-spaced">
-                <div className="panel-header" style={{ marginBottom: 12 }}>
-                  <div>
-                    <div className="panel-title">Spaces hiring</div>
-                    <div className="mono-xs mt-8">Find your people</div>
-                  </div>
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  {loading ? (
-                    <>
-                      <SkeletonSpaceCard />
-                      <SkeletonSpaceCard />
-                    </>
-                  ) : spaces.length === 0 ? (
-                    <EmptyState title="No open Spaces yet" hint="Check back soon." />
-                  ) : (
-                    spaces.slice(0, 4).map((space) => (
-                      <Link key={space.id} href={`/spaces/${space.slug}`} className="panel" style={{ padding: 14, display: "block" }}>
-                        <div className="row-between">
-                          <span className="compose-label">{space.name}</span>
-                          <ArrowUpRight size={14} style={{ color: "var(--dust)" }} />
-                        </div>
-                        <p className="mono-xs mt-8" style={{ color: "var(--dust)" }}>
-                          {space.category} · {space.memberCount || "a few"} members
-                        </p>
-                      </Link>
-                    ))
-                  )}
-                </div>
-                <hr className="row-divider" />
-                <Link href="/spaces/create" className="btn btn-ghost btn-sm" style={{ width: "100%" }}>
-                  Start a Space
+          <aside className="app-right-rail">
+            <section className="rail-section">
+              <div className="section-head" style={{ marginTop: 0 }}>
+                <h3>Team schedule</h3>
+                <Link className="text-link" href="/inbox?tab=calls">
+                  View calls
                 </Link>
               </div>
-            </AnimateIn>
+              {calls.data?.items.length ? (
+                calls.data.items.slice(0, 3).map((c) => (
+                  <div className="event" key={c.id}>
+                    <span className="project-icon">
+                      <UsersIcon />
+                    </span>
+                    <div>
+                      <h4>{c.title}</h4>
+                      <p>{c.status}</p>
+                      <Link
+                        className="text-link"
+                        href={`/inbox?space=${first?.slug}&tab=calls`}
+                      >
+                        Open conversation
+                      </Link>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="panel">
+                  <p className="small">
+                    {calls.isError
+                      ? "The team schedule couldn’t be loaded."
+                      : "Keep project conversations connected to the work."}
+                  </p>
+                  <Link
+                    href="/inbox?tab=calls"
+                    className="text-link"
+                    style={{ marginTop: 12 }}
+                  >
+                    Plan a conversation
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
+              )}
+            </section>
+            <section className="rail-section">
+              <h3>Project context</h3>
+              <div className="activity">
+                <Layers size={18} />
+                <div>
+                  <strong>Clear ownership</strong>
+                  <p>Give every project an objective and a responsible team.</p>
+                </div>
+              </div>
+              <div className="activity">
+                <Code2 size={18} />
+                <div>
+                  <strong>Connected engineering</strong>
+                  <p>
+                    Keep code and design references close to implementation.
+                  </p>
+                </div>
+              </div>
+              <div className="activity">
+                <MessageSquare size={18} />
+                <div>
+                  <strong>Decisions that last</strong>
+                  <p>Record the reason behind each important change.</p>
+                </div>
+              </div>
+            </section>
+            <section className="quiet-box">
+              <h3>Keep delivery moving.</h3>
+              <p>
+                Turn a product proposal into a scoped project with clear
+                ownership and milestones.
+              </p>
+              <Link href="/spaces/create" className="text-link">
+                Create a project
+                <ArrowRight size={15} />
+              </Link>
+            </section>
           </aside>
         </div>
-      </div>
+      </main>
     </>
   );
+}
+function UsersIcon() {
+  return <MessageSquare size={18} />;
 }

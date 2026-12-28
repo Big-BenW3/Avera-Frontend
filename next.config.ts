@@ -1,5 +1,4 @@
-/** Avera uses remote photography (Unsplash) + hand-built SVG illustration.
- * No local image assets required. */
+/** Approved photography is served locally; remote patterns support existing content. */
 import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,

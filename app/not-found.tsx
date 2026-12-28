@@ -6,14 +6,14 @@ export default function NotFound() {
     <div className="not-found">
       <div>
         <div className="not-found-code">404</div>
-        <h1 className="not-found-title">Route not found</h1>
+        <h1 className="not-found-title">This page wandered off.</h1>
         <p className="not-found-body">
-          {`// This path doesn't resolve to a known resource.`}
+          The link may have changed.
           <br />
-          {`// Check the URL or navigate back to your workspace.`}
+          Return to Avera to find your projects and proposals.
         </p>
         <Link href="/" className="btn btn-primary btn-large">
-          <ArrowLeft size={14} /> Back to workspace
+          <ArrowLeft size={14} /> Back to Avera
         </Link>
       </div>
     </div>
