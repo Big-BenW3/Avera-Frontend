@@ -70,6 +70,7 @@ export default function Meeting({
       if (!closed) refresh((n) => n + 1);
     }
     client
+      .on(RoomEvent.AudioPlaybackStatusChanged, sync)
       .on(RoomEvent.ParticipantConnected, sync)
       .on(RoomEvent.ParticipantDisconnected, sync)
       .on(RoomEvent.TrackSubscribed, sync)

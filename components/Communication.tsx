@@ -7,7 +7,7 @@ import { api, ApiError } from "@/lib/api";
 import { useMe } from "@/lib/auth";
 import { useSpaceRealtime } from "@/lib/realtime";
 import { toChatMessage, type ChatMessage } from "@/lib/models";
-import { AnimateIn } from "@/components/Animations";
+
 import { ProductNav } from "@/components/ProductNav";
 import { EmptyState, FieldError } from "@/components/Modal";
 
@@ -38,12 +38,11 @@ export function Communication({
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [sendBusy, setSendBusy] = useState(false);
-  const [activeTab, setActiveTab] = useState(
+  const activeTab =
     initialTab ??
-      (["messages", "calls", "assist"].includes(search.get("tab") || "")
-        ? search.get("tab")!
-        : "messages"),
-  );
+    (["messages", "calls", "assist"].includes(search.get("tab") || "")
+      ? search.get("tab")!
+      : "messages");
   const [session, setSession] = useState<{
     title: string;
     serverUrl: string;
@@ -52,6 +51,7 @@ export function Communication({
   const [busy, setBusy] = useState(false);
   const [starts, setStarts] = useState("");
   const [callMessage, setCallMessage] = useState("");
+  const [loading, setLoading] = useState(true);
   const [chatError, setChatError] = useState<string | null>(null);
   const [aiPrompt, setAiPrompt] = useState("");
   const [aiKind, setAiKind] = useState<(typeof AI_KINDS)[number]>("summary");
@@ -94,31 +94,47 @@ export function Communication({
       .list(slug)
       .then(({ items }) => setCalls(items))
       .catch(() => {});
-    api.chat
-      .dmRequests()
-      .then(({ items }) => setDmRequests(items))
-      .catch(() => {});
+    if (!room)
+      api.chat
+        .dmRequests()
+        .then(({ items }) => setDmRequests(items))
+        .catch(() => {});
   });
 
   useEffect(() => {
     if (!slug) return;
-    api.chat
-      .history(slug)
-      .then(({ items }) =>
-        setMessages(items.map((m) => toChatMessage(m, user?.id))),
-      )
-      .catch(() => {});
-    api.calls
-      .list(slug)
-      .then(({ items }) => setCalls(items))
-      .catch(() => {});
-  }, [slug]);
+    let stale = false;
+    setLoading(true);
+    Promise.allSettled([api.chat.history(slug), api.calls.list(slug)]).then(
+      ([history, list]) => {
+        if (stale) return;
+        if (history.status === "fulfilled")
+          setMessages(
+            history.value.items.map((m) => toChatMessage(m, user?.id)),
+          );
+        else if (activeTab === "messages")
+          setChatError(
+            "Could not load this conversation. Check your project access and reload.",
+          );
+        if (list.status === "fulfilled") setCalls(list.value.items);
+        else if (activeTab === "calls")
+          setChatError(
+            "Could not load calls. Check your project access and reload.",
+          );
+        setLoading(false);
+      },
+    );
+    return () => {
+      stale = true;
+    };
+  }, [slug, user?.id, activeTab]);
 
   useEffect(() => {
-    api.chat
-      .dmRequests()
-      .then(({ items }) => setDmRequests(items))
-      .catch(() => {});
+    if (!room)
+      api.chat
+        .dmRequests()
+        .then(({ items }) => setDmRequests(items))
+        .catch(() => {});
     // Space picker: following first, then discover, deduped by slug.
     Promise.allSettled([api.discover.following(), api.discover.spaces()]).then(
       ([f, s]) => {
@@ -313,6 +329,8 @@ export function Communication({
               hint="Select one of your project rooms to see its messages, calls, and engineering assistance."
             />
           </div>
+        ) : loading ? (
+          <p role="status">Loading project room…</p>
         ) : activeTab === "messages" ? (
           <div className="chat-layout">
             {!room && (
@@ -586,7 +604,7 @@ export function Communication({
             </section>
           </div>
         )}
-        {dmRequests.length > 0 && (
+        {!room && dmRequests.length > 0 && (
           <section className="panel" style={{ marginTop: 24 }}>
             <h3>Message requests</h3>
             {dmRequests.map((r) => (

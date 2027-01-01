@@ -301,6 +301,15 @@ export function CodeWorkspace({ slug }: { slug: string }) {
   const [preview, setPreview] = useState(false);
   const dirty = selectedFile !== null && editorContent !== selectedFile.content;
   const branch = branchOf(connection);
+  useEffect(() => {
+    if (!dirty) return;
+    function warn(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
 
   async function handleSave() {
     if (!selectedFile || !dirty || saving) return;
@@ -571,7 +580,7 @@ export function CodeWorkspace({ slug }: { slug: string }) {
             <strong>Files</strong>
             <button
               className="btn btn-sm"
-              disabled={saving || dirty}
+              disabled={saving || fileLoading || dirty}
               onClick={() => setCreatingFile(!creatingFile)}
             >
               {creatingFile ? "Cancel" : "+ New file"}
@@ -582,7 +591,21 @@ export function CodeWorkspace({ slug }: { slug: string }) {
               onSubmit={(e) => {
                 e.preventDefault();
                 const name = fileName.trim();
-                if (!name || name === "." || name === ".." || dirty) return;
+                if (
+                  !name ||
+                  name === "." ||
+                  name === ".." ||
+                  dirty ||
+                  fileLoading ||
+                  saving ||
+                  name.includes("/") ||
+                  name.includes("\\")
+                )
+                  return;
+                if (items.some((item) => item.name === name)) {
+                  toast("That name already exists in this folder.", "error");
+                  return;
+                }
                 const path = [currentPath, name].filter(Boolean).join("/");
                 setSelectedFile({ path, sha: null, content: "", size: 0 });
                 setEditorContent("");
@@ -682,11 +705,18 @@ export function CodeWorkspace({ slug }: { slug: string }) {
               {items.map((item) => (
                 <button
                   key={item.path}
+                  disabled={saving}
                   type="button"
                   className={`code-tree-item ${selectedFile?.path === item.path ? "active" : ""}`}
                   onClick={() => {
                     if (item.type === "dir") void loadTree(item.path, branch);
-                    else void openFile(item.path, branch);
+                    else if (
+                      !dirty ||
+                      window.confirm(
+                        "Discard your uncommitted changes and open this file?",
+                      )
+                    )
+                      void openFile(item.path, branch);
                   }}
                   aria-label={
                     item.type === "dir"
@@ -812,7 +842,10 @@ export function CodeWorkspace({ slug }: { slug: string }) {
                   <button
                     type="button"
                     className="btn btn-ghost"
-                    onClick={handleDiscard}
+                    onClick={() => {
+                      if (window.confirm("Discard your changes to this file?"))
+                        handleDiscard();
+                    }}
                     disabled={saving}
                   >
                     Discard
