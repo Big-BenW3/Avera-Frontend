@@ -36,8 +36,7 @@ export function WorkflowPreview({ stage = 0 }: { stage?: number }) {
             <div className="proposal-excerpt">
               <strong>The proposal</strong>
               <p>
-                Unify project requests so engineering can review scope,
-                dependencies, and ownership before work enters a sprint.
+                One place to review scope and ownership.
               </p>
             </div>
             <div className="preview-kv">

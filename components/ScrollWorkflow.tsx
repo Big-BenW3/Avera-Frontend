@@ -7,28 +7,28 @@ const stages = [
   {
     short: "Propose",
     title: "Capture the right problem",
-    desc: "Start with a technical proposal: the problem, the approach, and the people it helps.",
+    desc: "Start with a clear problem.",
     href: "/ideas",
     action: "Explore proposals",
   },
   {
     short: "Scope",
     title: "Align on scope and ownership",
-    desc: "Give the project a clear objective, an owner, and a milestone the whole team understands.",
+    desc: "Set the goal. Give it an owner.",
     href: "/spaces",
     action: "Open your projects",
   },
   {
     short: "Build",
     title: "Build with shared context",
-    desc: "Turn the plan into owned tasks. Keep code, design references, and decisions close to delivery.",
+    desc: "Keep tasks, code, and design together.",
     href: "/spaces?tab=tasks",
     action: "Open the sprint board",
   },
   {
     short: "Release",
     title: "Review, release, and learn",
-    desc: "Review readiness, record decisions, and keep the team aligned on what happens next.",
+    desc: "Review together. Ship with clarity.",
     href: "/spaces?tab=activity",
     action: "Review release context",
   },
@@ -48,14 +48,20 @@ export function ScrollWorkflow() {
     const clamp = (n: number) => Math.min(1, Math.max(0, n));
     const paint = (t: number) => {
       const n = clamp(t) * 3.35;
-      setActive(Math.min(3, Math.floor(n + 0.13)));
+      const current = Math.min(3, Math.floor(n + 0.13));
+      setActive(current);
       sheets.forEach((sheet, i) => {
-        const enter = i === 0 ? 1 : clamp((n - (i - 0.82)) / 0.82),
-          age = clamp(n - i);
+        const offset = n - i;
+        const fade = offset < 0
+          ? clamp((offset + 0.13) / 0.13)
+          : i === 3 ? 1 : clamp((0.87 - offset) / 0.13);
+        const opacity = fade * fade * (3 - 2 * fade);
+        const visible = i === current;
         sheet.style.transform = reduce.matches
           ? "none"
-          : `translateY(${(1 - enter) * 84 - age * 12}px) scale(${1 - age * 0.035}) rotate(${(1 - enter) * 1.25}deg)`;
-        sheet.style.opacity = String(enter);
+          : `translateY(${(offset < 0 ? 12 : -8) * (1 - opacity)}px)`;
+        sheet.style.opacity = String(visible ? opacity : 0);
+        sheet.style.visibility = visible ? "visible" : "hidden";
       });
       if (bar) bar.style.transform = `scaleX(${clamp(t)})`;
     };
@@ -116,8 +122,7 @@ export function ScrollWorkflow() {
             The context stays connected.
           </h2>
           <p>
-            Follow a project from the first proposal to the next release. Four
-            stages, with a shared thread through every handoff.
+            From first idea to release. One shared thread.
           </p>
         </div>
         <div className="story-grid">
