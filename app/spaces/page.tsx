@@ -27,8 +27,20 @@ function Projects() {
       <main className="app-content">
         <div className="page-head">
           <div>
-            <h1>Projects</h1>
-            <p>Manage delivery across your team&apos;s active projects.</p>
+            <h1>
+              {desired === "build"
+                ? "Code"
+                : desired === "tasks"
+                  ? "Sprint boards"
+                  : "Projects"}
+            </h1>
+            <p>
+              {desired === "build"
+                ? "Choose a project to open its repository."
+                : desired === "tasks"
+                  ? "Choose a project to open its board."
+                  : "Your team’s shared work."}
+            </p>
           </div>
           <Link href="/spaces/create" className="btn primary">
             <Plus size={16} />

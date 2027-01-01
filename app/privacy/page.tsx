@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AveraLogo } from "@/components/AuthCard";
-import ThemeToggle from "@/components/ThemeToggle";
 import { AnimateIn } from "@/components/Animations";
 
 export const metadata: Metadata = {
@@ -124,7 +123,6 @@ export default function PrivacyPage() {
         </Link>
         <div aria-hidden="true" />
         <div className="nav-actions">
-          <ThemeToggle />
           <Link href="/" className="btn btn-ghost btn-sm">
             <ArrowLeft size={14} /> Back to home
           </Link>

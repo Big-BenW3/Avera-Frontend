@@ -1,7 +1,14 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  BadgeCheck, Code2, ExternalLink, FileCode2, Folder, GitBranch, Link2, RefreshCw,
+  BadgeCheck,
+  Code2,
+  ExternalLink,
+  FileCode2,
+  Folder,
+  GitBranch,
+  Link2,
+  RefreshCw,
 } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { isHttpUrl } from "@/lib/validate";
@@ -10,8 +17,14 @@ import { EmptyState, FieldError, Modal } from "@/components/Modal";
 import { SkeletonLine } from "@/components/Skeleton";
 import { toast } from "@/components/Toast";
 
-function branchOf(connection: GithubConnection | null | undefined): string | undefined {
-  return connection?.metadata?.branch ?? connection?.metadata?.defaultBranch ?? undefined;
+function branchOf(
+  connection: GithubConnection | null | undefined,
+): string | undefined {
+  return (
+    connection?.metadata?.branch ??
+    connection?.metadata?.defaultBranch ??
+    undefined
+  );
 }
 
 function repoWebUrl(connection: GithubConnection): string {
@@ -22,9 +35,12 @@ function repoWebUrl(connection: GithubConnection): string {
 }
 
 function repoSlugPath(connection: GithubConnection): string {
-  if (!connection.externalId.startsWith("http")) return connection.externalId.replace(/\.git$/, "");
+  if (!connection.externalId.startsWith("http"))
+    return connection.externalId.replace(/\.git$/, "");
   try {
-    return new URL(repoWebUrl(connection)).pathname.replace(/^\//, "").replace(/\.git$/, "");
+    return new URL(repoWebUrl(connection)).pathname
+      .replace(/^\//, "")
+      .replace(/\.git$/, "");
   } catch {
     return connection.externalId;
   }
@@ -89,7 +105,12 @@ export function CodeWorkspace({ slug }: { slug: string }) {
         setCurrentPath(path);
       } catch (e) {
         if (treeRequestRef.current !== requestId) return;
-        setTreeError(errorMessage(e, "We could not load this folder. Check the connection and try again."));
+        setTreeError(
+          errorMessage(
+            e,
+            "We could not load this folder. Check the connection and try again.",
+          ),
+        );
       } finally {
         if (treeRequestRef.current === requestId) setTreeLoading(false);
       }
@@ -101,7 +122,8 @@ export function CodeWorkspace({ slug }: { slug: string }) {
     setConnectionLoading(true);
     setConnectionError(null);
     try {
-      const { connection: next } = await api.integrations.githubConnection(slug);
+      const { connection: next } =
+        await api.integrations.githubConnection(slug);
       setConnection(next);
       if (next) {
         setCurrentPath("");
@@ -112,7 +134,12 @@ export function CodeWorkspace({ slug }: { slug: string }) {
       return next;
     } catch (e) {
       setConnection(null);
-      setConnectionError(errorMessage(e, "We could not load the repository connection. Try again."));
+      setConnectionError(
+        errorMessage(
+          e,
+          "We could not load the repository connection. Try again.",
+        ),
+      );
       return null;
     } finally {
       setConnectionLoading(false);
@@ -125,14 +152,20 @@ export function CodeWorkspace({ slug }: { slug: string }) {
       setConnectionLoading(true);
       setConnectionError(null);
       try {
-        const { connection: next } = await api.integrations.githubConnection(slug);
+        const { connection: next } =
+          await api.integrations.githubConnection(slug);
         if (cancelled) return;
         setConnection(next);
         if (next) await loadTree("", branchOf(next));
       } catch (e) {
         if (cancelled) return;
         setConnection(null);
-        setConnectionError(errorMessage(e, "We could not load the repository connection. Try again."));
+        setConnectionError(
+          errorMessage(
+            e,
+            "We could not load the repository connection. Try again.",
+          ),
+        );
       } finally {
         if (!cancelled) setConnectionLoading(false);
       }
@@ -150,14 +183,20 @@ export function CodeWorkspace({ slug }: { slug: string }) {
       setFileError(null);
       setSaveError(null);
       try {
-        const { file } = await api.integrations.codeFile(slug, { path, ref: refBranch });
+        const { file } = await api.integrations.codeFile(slug, {
+          path,
+          ref: refBranch,
+        });
         if (fileRequestRef.current !== requestId) return;
+        setPreview(false);
         setSelectedFile(file);
         setEditorContent(file.content);
         setCommitMessage(`Update ${file.path} via Avera`);
       } catch (e) {
         if (fileRequestRef.current !== requestId) return;
-        setFileError(errorMessage(e, "We could not open this file. Try again."));
+        setFileError(
+          errorMessage(e, "We could not open this file. Try again."),
+        );
       } finally {
         if (fileRequestRef.current === requestId) setFileLoading(false);
       }
@@ -184,13 +223,20 @@ export function CodeWorkspace({ slug }: { slug: string }) {
       setUrlError("Enter a full link that starts with https://");
       return;
     }
-    if (parsed.hostname !== "github.com" && parsed.hostname !== "www.github.com") {
-      setUrlError("Enter a github.com repository link, for example https://github.com/owner/repo.");
+    if (
+      parsed.hostname !== "github.com" &&
+      parsed.hostname !== "www.github.com"
+    ) {
+      setUrlError(
+        "Enter a github.com repository link, for example https://github.com/owner/repo.",
+      );
       return;
     }
     const segments = parsed.pathname.split("/").filter(Boolean);
     if (segments.length < 2) {
-      setUrlError("Enter a repository link with an owner and a repo, for example https://github.com/owner/repo.");
+      setUrlError(
+        "Enter a repository link with an owner and a repo, for example https://github.com/owner/repo.",
+      );
       return;
     }
     setConnecting(true);
@@ -207,10 +253,19 @@ export function CodeWorkspace({ slug }: { slug: string }) {
       setSelectedFile(null);
       setEditorContent("");
       setSaveError(null);
-      toast(next.externalId ? `Connected to ${next.externalId}.` : "Repository connected.");
+      toast(
+        next.externalId
+          ? `Connected to ${next.externalId}.`
+          : "Repository connected.",
+      );
       await loadTree("", branchOf(next));
     } catch (e) {
-      setConnectError(errorMessage(e, "We could not connect this repository. Check the link and try again."));
+      setConnectError(
+        errorMessage(
+          e,
+          "We could not connect this repository. Check the link and try again.",
+        ),
+      );
     } finally {
       setConnecting(false);
     }
@@ -233,12 +288,17 @@ export function CodeWorkspace({ slug }: { slug: string }) {
       setSaveError(null);
       toast("Repository disconnected.");
     } catch (e) {
-      setDisconnectError(errorMessage(e, "We could not disconnect this repository. Try again."));
+      setDisconnectError(
+        errorMessage(e, "We could not disconnect this repository. Try again."),
+      );
     } finally {
       setDisconnecting(false);
     }
   }
 
+  const [creatingFile, setCreatingFile] = useState(false);
+  const [fileName, setFileName] = useState("");
+  const [preview, setPreview] = useState(false);
   const dirty = selectedFile !== null && editorContent !== selectedFile.content;
   const branch = branchOf(connection);
 
@@ -259,7 +319,9 @@ export function CodeWorkspace({ slug }: { slug: string }) {
         ...(branch ? { branch } : {}),
         ...(selectedFile.sha ? { sha: selectedFile.sha } : {}),
       });
-      toast(branch ? `Committed to ${branch}.` : "Committed to the default branch.");
+      toast(
+        branch ? `Committed to ${branch}.` : "Committed to the default branch.",
+      );
       const savedPath = selectedFile.path;
       const savedBranch = branch;
       const levelPath = currentPath;
@@ -297,7 +359,12 @@ export function CodeWorkspace({ slug }: { slug: string }) {
 
   if (connectionLoading) {
     return (
-      <div className="panel panel-spaced-sm" role="status" aria-live="polite" aria-label="Loading repository connection">
+      <div
+        className="panel panel-spaced-sm"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading repository connection"
+      >
         <SkeletonLine width="35%" height={14} />
         <div style={{ height: 12 }} />
         <SkeletonLine width="70%" />
@@ -311,9 +378,15 @@ export function CodeWorkspace({ slug }: { slug: string }) {
     return (
       <div className="panel panel-spaced-sm" role="alert">
         <div className="eyebrow-muted-tight mb-12">Repositories</div>
-        <h2 className="mono-xl mb-12">We could not load the repository connection.</h2>
+        <h2 className="mono-xl mb-12">
+          We could not load the repository connection.
+        </h2>
         <p className="muted-body mb-16">{connectionError}</p>
-        <button type="button" className="btn btn-primary" onClick={() => void loadConnection()}>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => void loadConnection()}
+        >
           <RefreshCw size={14} /> Retry
         </button>
       </div>
@@ -326,7 +399,8 @@ export function CodeWorkspace({ slug }: { slug: string }) {
         <div className="eyebrow-muted-tight mb-12">Source and repositories</div>
         <h2 className="mono-xl mb-12">Connect a GitHub repository.</h2>
         <p className="muted-body mb-16">
-          Browse files, edit code, and commit changes from this Space without leaving Avera.
+          Browse files, edit code, and commit changes from this Space without
+          leaving Avera.
         </p>
         <div className="stack stack-16">
           <div className="field">
@@ -372,15 +446,22 @@ export function CodeWorkspace({ slug }: { slug: string }) {
               placeholder="Fine-grained token"
             />
             <p id="code-token-help" className="muted-xs">
-              Use a fine-grained token with Contents read and write access for this repository: read to browse
-              files, write to commit edits from Avera. The token is stored encrypted on the server and never
-              shown again.
+              Use a fine-grained token with Contents read and write access for
+              this repository: read to browse files, write to commit edits from
+              Avera. The token is stored encrypted on the server and never shown
+              again.
             </p>
           </div>
           <FieldError message={connectError} />
           <div>
-            <button type="button" className="btn btn-primary" onClick={() => void handleConnect()} disabled={connecting}>
-              <Link2 size={14} /> {connecting ? "Connecting..." : "Connect repository"}
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => void handleConnect()}
+              disabled={connecting}
+            >
+              <Link2 size={14} />{" "}
+              {connecting ? "Connecting..." : "Connect repository"}
             </button>
           </div>
         </div>
@@ -391,12 +472,22 @@ export function CodeWorkspace({ slug }: { slug: string }) {
   const repoUrlWeb = repoWebUrl(connection);
   const githubDevUrl = `https://github.dev/${repoSlugPath(connection)}`;
   const segments = currentPath ? currentPath.split("/").filter(Boolean) : [];
-  const rootLabel = repoSlugPath(connection).split("/").filter(Boolean).pop() ?? connection.externalId;
+  const rootLabel =
+    repoSlugPath(connection).split("/").filter(Boolean).pop() ??
+    connection.externalId;
 
   return (
     <div className="stack stack-16">
       <div className="panel panel-spaced-sm">
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: 12,
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
           <div>
             <div className="row-8" style={{ flexWrap: "wrap" }}>
               <a
@@ -408,7 +499,11 @@ export function CodeWorkspace({ slug }: { slug: string }) {
                 style={{ color: "var(--ink)", textDecoration: "none" }}
               >
                 {connection.externalId}
-                <ExternalLink size={14} aria-hidden style={{ marginLeft: 6, verticalAlign: "text-top" }} />
+                <ExternalLink
+                  size={14}
+                  aria-hidden
+                  style={{ marginLeft: 6, verticalAlign: "text-top" }}
+                />
               </a>
               {branch ? (
                 <span className="status-chip">
@@ -422,14 +517,38 @@ export function CodeWorkspace({ slug }: { slug: string }) {
               ) : null}
             </div>
             <p className="muted-sm mt-8">
-              {branch ? `Editing branch ${branch}.` : "Using the repository default branch."}
+              {branch
+                ? `Editing branch ${branch}.`
+                : "Using the repository default branch."}
             </p>
           </div>
           <div className="row-8" style={{ flexWrap: "wrap" }}>
-            <a className="btn btn-sm" href={repoUrlWeb} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-sm"
+              href={
+                repoUrlWeb +
+                "/commits/" +
+                (branch ? encodeURIComponent(branch) : "")
+              }
+              target="_blank"
+              rel="noreferrer"
+            >
+              History
+            </a>
+            <a
+              className="btn btn-sm"
+              href={repoUrlWeb}
+              target="_blank"
+              rel="noreferrer"
+            >
               <ExternalLink size={14} /> Open in GitHub
             </a>
-            <a className="btn btn-sm" href={githubDevUrl} target="_blank" rel="noreferrer">
+            <a
+              className="btn btn-sm"
+              href={githubDevUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
               <Code2 size={14} /> Open in github.dev
             </a>
             <button
@@ -448,7 +567,52 @@ export function CodeWorkspace({ slug }: { slug: string }) {
 
       <div className="code-shell">
         <div className="code-tree">
-          <nav aria-label="File path" className="row-8 mb-12" style={{ flexWrap: "wrap" }}>
+          <div className="row between mb-12">
+            <strong>Files</strong>
+            <button
+              className="btn btn-sm"
+              disabled={saving || dirty}
+              onClick={() => setCreatingFile(!creatingFile)}
+            >
+              {creatingFile ? "Cancel" : "+ New file"}
+            </button>
+          </div>
+          {creatingFile && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const name = fileName.trim();
+                if (!name || name === "." || name === ".." || dirty) return;
+                const path = [currentPath, name].filter(Boolean).join("/");
+                setSelectedFile({ path, sha: null, content: "", size: 0 });
+                setEditorContent("");
+                setCommitMessage("Create " + path);
+                setFileName("");
+                setCreatingFile(false);
+                setFileError(null);
+                setSaveError(null);
+                setPreview(false);
+              }}
+            >
+              <input
+                required
+                className="input"
+                aria-label="File name"
+                placeholder="File name"
+                pattern="[^/\\]+"
+                value={fileName}
+                onChange={(e) => setFileName(e.target.value)}
+              />
+              <button className="btn btn-sm" disabled={dirty}>
+                Create draft
+              </button>
+            </form>
+          )}
+          <nav
+            aria-label="File path"
+            className="row-8 mb-12"
+            style={{ flexWrap: "wrap" }}
+          >
             <button
               type="button"
               className={`btn btn-ghost btn-sm ${currentPath === "" ? "active" : ""}`}
@@ -462,13 +626,17 @@ export function CodeWorkspace({ slug }: { slug: string }) {
               const targetPath = segments.slice(0, i + 1).join("/");
               return (
                 <span key={targetPath} className="row-8">
-                  <span aria-hidden="true" className="muted-xs">/</span>
+                  <span aria-hidden="true" className="muted-xs">
+                    /
+                  </span>
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
                     onClick={() => void loadTree(targetPath, branch)}
                     aria-label={`Go to ${targetPath}`}
-                    aria-current={i === segments.length - 1 ? "page" : undefined}
+                    aria-current={
+                      i === segments.length - 1 ? "page" : undefined
+                    }
                   >
                     {segment}
                   </button>
@@ -487,14 +655,25 @@ export function CodeWorkspace({ slug }: { slug: string }) {
           ) : treeError ? (
             <div role="alert">
               <p className="muted-body mb-12">{treeError}</p>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => void loadTree(currentPath, branch)}>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => void loadTree(currentPath, branch)}
+              >
                 <RefreshCw size={12} /> Retry
               </button>
             </div>
           ) : items.length === 0 ? (
             <div>
-              <EmptyState title="This repository is empty" hint="No files on this branch yet. Add files in GitHub or github.dev, then refresh." />
-              <button type="button" className="btn btn-ghost btn-sm mt-8" onClick={() => void loadTree(currentPath, branch)}>
+              <EmptyState
+                title="This repository is empty"
+                hint="No files on this branch yet. Add files in GitHub or github.dev, then refresh."
+              />
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm mt-8"
+                onClick={() => void loadTree(currentPath, branch)}
+              >
                 <RefreshCw size={12} /> Refresh
               </button>
             </div>
@@ -509,11 +688,27 @@ export function CodeWorkspace({ slug }: { slug: string }) {
                     if (item.type === "dir") void loadTree(item.path, branch);
                     else void openFile(item.path, branch);
                   }}
-                  aria-label={item.type === "dir" ? `Open folder ${item.name}` : `Open file ${item.name}`}
+                  aria-label={
+                    item.type === "dir"
+                      ? `Open folder ${item.name}`
+                      : `Open file ${item.name}`
+                  }
                   title={item.path}
                 >
-                  {item.type === "dir" ? <Folder size={14} aria-hidden /> : <FileCode2 size={14} aria-hidden />}
-                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.name}</span>
+                  {item.type === "dir" ? (
+                    <Folder size={14} aria-hidden />
+                  ) : (
+                    <FileCode2 size={14} aria-hidden />
+                  )}
+                  <span
+                    style={{
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {item.name}
+                  </span>
                 </button>
               ))}
             </div>
@@ -527,7 +722,12 @@ export function CodeWorkspace({ slug }: { slug: string }) {
               : "No file selected"}
           </div>
           {fileLoading ? (
-            <div className="panel-spaced-sm" role="status" aria-live="polite" aria-label="Loading file">
+            <div
+              className="panel-spaced-sm"
+              role="status"
+              aria-live="polite"
+              aria-label="Loading file"
+            >
               <SkeletonLine width="90%" />
               <div style={{ height: 8 }} />
               <SkeletonLine width="75%" />
@@ -540,21 +740,58 @@ export function CodeWorkspace({ slug }: { slug: string }) {
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
-                onClick={() => lastFilePath && void openFile(lastFilePath, branch)}
+                onClick={() =>
+                  lastFilePath && void openFile(lastFilePath, branch)
+                }
               >
                 <RefreshCw size={12} /> Retry
               </button>
             </div>
           ) : selectedFile ? (
             <>
-              <textarea
-                className="code-editor"
-                value={editorContent}
-                onChange={(e) => setEditorContent(e.target.value)}
-                onKeyDown={handleEditorKeyDown}
-                spellCheck={false}
-                aria-label={`Edit ${selectedFile.path}`}
-              />
+              {/\.html?$/i.test(selectedFile.path) && (
+                <button
+                  className="btn btn-sm"
+                  onClick={() => setPreview(!preview)}
+                >
+                  {preview ? "Edit HTML" : "Preview HTML"}
+                </button>
+              )}
+              {preview && /\.html?$/i.test(selectedFile.path) ? (
+                <iframe
+                  className="code-preview"
+                  title="Static HTML preview"
+                  sandbox=""
+                  referrerPolicy="no-referrer"
+                  srcDoc={
+                    "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">" +
+                    editorContent
+                  }
+                />
+              ) : (
+                <div className="editor-pane">
+                  <pre aria-hidden="true">
+                    {editorContent
+                      .split("\n")
+                      .map((_, i) => i + 1)
+                      .join("\n")}
+                  </pre>
+                  <textarea
+                    wrap="off"
+                    readOnly={saving}
+                    onScroll={(e) => {
+                      const gutter = e.currentTarget.previousElementSibling;
+                      if (gutter) gutter.scrollTop = e.currentTarget.scrollTop;
+                    }}
+                    className="code-editor"
+                    value={editorContent}
+                    onChange={(e) => setEditorContent(e.target.value)}
+                    onKeyDown={handleEditorKeyDown}
+                    spellCheck={false}
+                    aria-label={`Edit ${selectedFile.path}`}
+                  />
+                </div>
+              )}
               <div className="panel-spaced-sm" style={{ paddingBottom: 0 }}>
                 <FieldError message={saveError} />
               </div>
@@ -572,7 +809,12 @@ export function CodeWorkspace({ slug }: { slug: string }) {
                   aria-label="Commit message"
                 />
                 {dirty ? (
-                  <button type="button" className="btn btn-ghost" onClick={handleDiscard} disabled={saving}>
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={handleDiscard}
+                    disabled={saving}
+                  >
                     Discard
                   </button>
                 ) : null}
@@ -582,31 +824,47 @@ export function CodeWorkspace({ slug }: { slug: string }) {
                   onClick={() => void handleSave()}
                   disabled={!dirty || saving || !commitMessage.trim()}
                 >
-                  {saving ? "Saving..." : "Save"}
+                  {saving ? "Committing…" : "Commit changes"}
                 </button>
               </div>
             </>
           ) : (
             <div className="panel-spaced-sm">
-              <p className="muted-body">Select a file from the tree to view and edit it here.</p>
+              <p className="muted-body">
+                Select a file from the tree to view and edit it here.
+              </p>
             </div>
           )}
         </div>
       </div>
 
       {showDisconnect ? (
-        <Modal title="Disconnect repository?" onClose={() => !disconnecting && setShowDisconnect(false)}>
+        <Modal
+          title="Disconnect repository?"
+          onClose={() => !disconnecting && setShowDisconnect(false)}
+        >
           <p className="muted-body mb-16">
-            Disconnect {connection.externalId} from this Space? Files and commit history on GitHub stay exactly
-            as they are. Avera will no longer be able to browse or commit to this repository, and the stored
-            token for this connection will be removed.
+            Disconnect {connection.externalId} from this Space? Files and commit
+            history on GitHub stay exactly as they are. Avera will no longer be
+            able to browse or commit to this repository, and the stored token
+            for this connection will be removed.
           </p>
           <FieldError message={disconnectError} />
           <div className="row-8 mt-16">
-            <button type="button" className="btn btn-ghost" onClick={() => setShowDisconnect(false)} disabled={disconnecting}>
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setShowDisconnect(false)}
+              disabled={disconnecting}
+            >
               Cancel
             </button>
-            <button type="button" className="btn btn-primary" onClick={() => void handleDisconnect()} disabled={disconnecting}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => void handleDisconnect()}
+              disabled={disconnecting}
+            >
               {disconnecting ? "Disconnecting..." : "Confirm disconnect"}
             </button>
           </div>

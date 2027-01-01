@@ -8,6 +8,7 @@ import {
   Braces,
   Palette,
   MessageCircle,
+  Video,
   Users,
   Activity,
   Plus,
@@ -24,6 +25,7 @@ import { ProductNav } from "@/components/ProductNav";
 import { EmptyState, FieldError, Modal } from "@/components/Modal";
 import { toast } from "@/components/Toast";
 import { SkeletonPanel } from "@/components/Skeleton";
+import { Communication } from "@/components/Communication";
 import { CodeWorkspace } from "@/components/CodeWorkspace";
 import { isHttpUrl } from "@/lib/validate";
 
@@ -43,13 +45,14 @@ const navItems = [
   { id: "roadmap", label: "Roadmap", icon: <Layers size={14} /> },
   { id: "tasks", label: "Tasks", icon: <ClipboardList size={14} /> },
   { id: "planning", label: "Planning", icon: <StickyNote size={14} /> },
-  { id: "build", label: "Build", icon: <Braces size={14} /> },
+  { id: "build", label: "Code", icon: <Braces size={14} /> },
   { id: "design", label: "Design", icon: <Palette size={14} /> },
   {
     id: "collaborate",
-    label: "Collaborate",
+    label: "Chat",
     icon: <MessageCircle size={14} />,
   },
+  { id: "calls", label: "Calls", icon: <Video size={14} /> },
   { id: "team", label: "Team", icon: <Users size={14} /> },
   { id: "activity", label: "Activity", icon: <Activity size={14} /> },
 ];
@@ -67,7 +70,7 @@ export default function SpaceWorkspacePage() {
   useEffect(() => {
     const select = () => {
       const tab = new URLSearchParams(window.location.search).get("tab");
-      if (navItems.some((i) => i.id === tab)) setSection(tab!);
+      setSection(navItems.find((i) => i.id === tab)?.id ?? "overview");
     };
     select();
     window.addEventListener("popstate", select);
@@ -257,7 +260,8 @@ export default function SpaceWorkspacePage() {
                 aria-pressed={section === item.id}
                 onClick={() => {
                   setSection(item.id);
-                  window.history.replaceState(null, "", "?tab=" + item.id);
+                  window.history.pushState(null, "", "?tab=" + item.id);
+                  window.dispatchEvent(new Event("avera:tab"));
                 }}
               >
                 {item.icon}
@@ -267,6 +271,23 @@ export default function SpaceWorkspacePage() {
           </nav>
         </aside>
         <main className="workspace-content">
+          {section === "overview" && (
+            <div className="launch">
+              {navItems.slice(1).map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    setSection(item.id);
+                    window.history.pushState(null, "", "?tab=" + item.id);
+                    window.dispatchEvent(new Event("avera:tab"));
+                  }}
+                >
+                  {item.icon}
+                  <strong>{item.label}</strong>
+                </button>
+              ))}
+            </div>
+          )}
           {section === "overview" && (
             <Overview
               slug={slug}
@@ -288,7 +309,20 @@ export default function SpaceWorkspacePage() {
           {section === "planning" && <Planning slug={slug} />}
           {section === "build" && <Build slug={slug} />}
           {section === "design" && <Design slug={slug} />}
-          {section === "collaborate" && <Collaborate slug={slug} />}
+          {section === "collaborate" && (
+            <Communication
+              key={slug + "chat"}
+              room={slug}
+              initialTab="messages"
+            />
+          )}
+          {section === "calls" && (
+            <Communication
+              key={slug + "calls"}
+              room={slug}
+              initialTab="calls"
+            />
+          )}
           {section === "team" && <Team slug={slug} members={members} />}
           {section === "activity" && <ActivityFeed slug={slug} />}
         </main>
@@ -933,46 +967,6 @@ function Design({ slug }: { slug: string }) {
           {links.length === 0 ? (
             <EmptyState title="No Figma links yet" />
           ) : null}
-        </div>
-      </div>
-    </AnimateIn>
-  );
-}
-
-function Collaborate({ slug }: { slug: string }) {
-  const router = useRouter();
-  return (
-    <AnimateIn>
-      <div className="workspace-build-grid">
-        <div className="panel">
-          <div className="eyebrow-muted-tight mb-12">
-            REALTIME CHAT & THREADS
-          </div>
-          <h2 className="mono-xl mb-12">In-context technical discussions.</h2>
-          <p className="muted-body mb-16">
-            Durable chat, decisions, and system logs stay directly alongside
-            tasks and specs.
-          </p>
-          <button
-            className="btn btn-primary"
-            onClick={() => router.push(`/inbox?space=${slug}`)}
-          >
-            Open Space Chat & Calls <MessageCircle size={14} />
-          </button>
-        </div>
-        <div className="panel">
-          <div className="eyebrow-muted-tight mb-12">LIVEKIT VIDEO / AUDIO</div>
-          <h2 className="mono-xl mb-12">Standups & architecture sync.</h2>
-          <p className="muted-body mb-16">
-            Instant peer-to-peer and SFU rooms for design reviews, code
-            walkthroughs, and async huddles.
-          </p>
-          <button
-            className="btn btn-secondary"
-            onClick={() => router.push(`/inbox?space=${slug}`)}
-          >
-            Launch Live Call
-          </button>
         </div>
       </div>
     </AnimateIn>

@@ -10,6 +10,7 @@ import {
   MessageSquare,
   Plus,
 } from "lucide-react";
+import { useMe } from "@/lib/auth";
 import { api } from "@/lib/api";
 import { toSpace } from "@/lib/models";
 import { ProductNav } from "@/components/ProductNav";
@@ -18,6 +19,7 @@ import { TutorialBanner } from "@/components/TutorialBanner";
 import { EmptyState } from "@/components/Modal";
 import { SkeletonIdeaCard, SkeletonSpaceCard } from "@/components/Skeleton";
 export default function DiscoverPage() {
+  const { user } = useMe();
   const projects = useQuery({
     queryKey: ["overview", "projects"],
     queryFn: () => api.discover.following(),
@@ -47,66 +49,37 @@ export default function DiscoverPage() {
       <main className="app-content">
         <div className="page-head welcome">
           <div>
-            <div className="small" style={{ fontSize: 11, marginBottom: 7 }}>
-              Your team, in focus
-            </div>
-            <h1>Your engineering workspace</h1>
-            <p>Track delivery, review updates, and keep your team aligned.</p>
+            <h1>
+              Welcome back
+              {user?.displayName ? ", " + user.displayName.split(" ")[0] : ""}.
+            </h1>
+            <p>Here’s what’s happening across your projects.</p>
           </div>
+          <Link href="/spaces/create" className="btn primary">
+            <Plus size={16} />
+            New project
+          </Link>
+        </div>
+        <div className="overview-stats">
+          {[
+            ["Projects", projects.data?.items.length, "/spaces"],
+            ["Proposals", proposals.data?.items.length, "/ideas"],
+            [
+              "Project calls",
+              first ? calls.data?.items.length : undefined,
+              first
+                ? "/inbox?tab=calls&space=" + encodeURIComponent(first.slug)
+                : "/inbox?tab=calls",
+            ],
+          ].map(([label, count, url]) => (
+            <Link key={label} href={String(url)}>
+              <span>{label}</span>
+              <strong>{count ?? "—"}</strong>
+            </Link>
+          ))}
         </div>
         <div className="main-grid">
           <div>
-            <section className="hero app-hero">
-              <div>
-                <h2>
-                  From backlog
-                  <br />
-                  to production.
-                </h2>
-                <p>
-                  One workspace for your team&apos;s roadmap, code, design, and
-                  delivery.
-                </p>
-                <div className="row">
-                  <Link href="/ideas" className="btn primary">
-                    <Layers size={15} />
-                    Explore proposals
-                  </Link>
-                  <Link href="/ideas?compose=1" className="btn">
-                    <Plus size={15} />
-                    New proposal
-                  </Link>
-                </div>
-              </div>
-              <div className="hero-art">
-                <div className="release-panel">
-                  <div className="row between">
-                    <h3>Your next release</h3>
-                    <span className="tag purple">A clear plan</span>
-                  </div>
-                  <div className="release-check">
-                    <Check size={14} />
-                    Define the objective
-                  </div>
-                  <div className="release-check">
-                    <Code2 size={14} />
-                    Connect the engineering context
-                  </div>
-                  <div className="release-check">
-                    <Flag size={14} />
-                    Track delivery together
-                  </div>
-                  <Link
-                    href="/spaces"
-                    className="text-link"
-                    style={{ fontSize: 10, marginTop: 13 }}
-                  >
-                    Open your projects
-                    <ArrowRight size={13} />
-                  </Link>
-                </div>
-              </div>
-            </section>
             <TutorialBanner />
             <div className="section-head">
               <h2>Your projects</h2>
@@ -126,7 +99,7 @@ export default function DiscoverPage() {
                 </button>
               </div>
             ) : (
-              <div className="grid">
+              <div className="project-rows">
                 {projects.isLoading ? (
                   [0, 1, 2].map((i) => <SkeletonSpaceCard key={i} />)
                 ) : projects.data?.items.length ? (
@@ -271,43 +244,6 @@ export default function DiscoverPage() {
                   </Link>
                 </div>
               )}
-            </section>
-            <section className="rail-section">
-              <h3>Project context</h3>
-              <div className="activity">
-                <Layers size={18} />
-                <div>
-                  <strong>Clear ownership</strong>
-                  <p>Give every project an objective and a responsible team.</p>
-                </div>
-              </div>
-              <div className="activity">
-                <Code2 size={18} />
-                <div>
-                  <strong>Connected engineering</strong>
-                  <p>
-                    Keep code and design references close to implementation.
-                  </p>
-                </div>
-              </div>
-              <div className="activity">
-                <MessageSquare size={18} />
-                <div>
-                  <strong>Decisions that last</strong>
-                  <p>Record the reason behind each important change.</p>
-                </div>
-              </div>
-            </section>
-            <section className="quiet-box">
-              <h3>Keep delivery moving.</h3>
-              <p>
-                Turn a product proposal into a scoped project with clear
-                ownership and milestones.
-              </p>
-              <Link href="/spaces/create" className="text-link">
-                Create a project
-                <ArrowRight size={15} />
-              </Link>
             </section>
           </aside>
         </div>

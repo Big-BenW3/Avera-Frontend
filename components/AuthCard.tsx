@@ -16,11 +16,11 @@ export function AveraLogo({
         <svg
           width={size}
           height={size}
-          viewBox="0 0 32 32"
+          viewBox="0 0 35 32"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <path d="M6 27 15 5h4l7 22h-5l-5-16-6 16H6Z" fill="currentColor" />
+          <path d="M0 30 14 2h8L8 30zm12 0L24 6l4 8-8 16zm12 0 6-12 5 12z" fill="currentColor" />
         </svg>
       </span>
       <span className="avera-word">avera</span>

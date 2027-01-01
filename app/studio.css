@@ -1,0 +1,416 @@
+/* White surfaces and cobalt accents shared by the app and account flows. */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #fff;
+  --paper: #fff;
+  --surface: #fff;
+  --paper-raised: #f6f8fc;
+  --paper-hover: #edf3ff;
+  --ink: #10172a;
+  --muted: #56647e;
+  --line: #dfe5f1;
+  --action: #104fff;
+  --tint: #edf3ff;
+  --blue: var(--action);
+  --accent: var(--action);
+  --border: var(--line);
+  --font-display: var(--font-body);
+  scrollbar-color: #92acf3 transparent;
+  scrollbar-width: thin;
+}
+body {
+  font: 14px/1.55 var(--font-body);
+  letter-spacing: -0.012em;
+  background: white;
+}
+.application-root *,
+.public-root * {
+  scrollbar-width: thin;
+  scrollbar-color: #92acf3 transparent;
+}
+.application-root :is(h1, h2, h3),
+.auth-layout :is(h1, h2) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.application-root .page-head h1,
+.workspace-layout .workspace-header h1,
+.auth-layout .auth-card-title {
+  font-size: clamp(30px, 3vw, 44px);
+  color: var(--action);
+  overflow-wrap: anywhere;
+}
+.application-root
+  :is(
+    .app-sidebar,
+    .app-topbar,
+    .app-content,
+    .workspace-layout,
+    .panel,
+    .card
+  ) {
+  background: #fff;
+  box-shadow: none;
+}
+.application-root .app-sidebar {
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+.avera-logo .avera-mark {
+  background: none;
+  color: var(--action);
+  box-shadow: none;
+  width: auto;
+  height: auto;
+}
+.avera-logo .avera-mark svg {
+  width: 34px;
+  height: 31px;
+  color: var(--action);
+}
+.avera-logo .avera-word {
+  color: var(--ink);
+  font: 700 29px/1 var(--font-body);
+  letter-spacing: -0.065em;
+}
+.application-root .app-sidebar .navlink {
+  font-size: 14px;
+  min-height: 42px;
+  border-radius: 9px;
+  gap: 12px;
+  color: var(--muted);
+}
+.app-sidebar .navlink svg {
+  color: var(--action);
+}
+.application-root .app-sidebar .navlink.active,
+.app-sidebar .navlink.active svg {
+  background: var(--action);
+  color: white;
+}
+.application-root :is(.avatar, .tag, .status-chip, .project-icon, .space-dot) {
+  background: var(--tint);
+  color: var(--action);
+  border: 0;
+}
+.application-root :is(.panel, .card, .code-shell, .chat-layout) {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.application-root .btn,
+.auth-layout .btn {
+  font-size: 14px;
+  min-height: 40px;
+  border-radius: 10px;
+  font-weight: 550;
+}
+.application-root .btn:is(.primary, .btn-primary),
+.auth-layout .btn:is(.btn-cta, .primary, .btn-primary) {
+  background: var(--action);
+  color: white;
+  border-color: var(--action);
+  box-shadow: 0 3px 8px #104fff20;
+}
+.application-root .btn:is(.primary, .btn-primary):hover,
+.auth-layout .btn.btn-cta:hover {
+  background: #003cdb;
+}
+.application-root .btn:active {
+  transform: translateY(1px);
+}
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--line);
+  padding-block: 22px;
+  margin: 28px 0;
+}
+.overview-stats a {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.overview-stats a + a {
+  padding-left: clamp(12px, 3vw, 44px);
+  border-left: 1px solid var(--line);
+}
+.overview-stats strong {
+  color: var(--action);
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1;
+}
+.project-rows .card.project-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 6px 18px;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 20px 6px;
+  min-height: auto;
+}
+.project-rows .card-top {
+  display: contents;
+}
+.project-rows .project-icon {
+  grid-area: 1/1/3/2;
+}
+.project-rows .tag {
+  grid-area: 1/3;
+}
+.project-rows .project-card h3 {
+  grid-area: 1/2;
+  margin: 0;
+}
+.project-rows .project-card .desc {
+  grid-area: 2/2;
+  margin: 0;
+  min-height: 0;
+}
+.project-rows .project-card .card-foot {
+  grid-area: 2/3;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  gap: 8px;
+}
+.application-root .workspace-layout .space-cover {
+  display: none;
+}
+.workspace-layout .workspace-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  overflow: visible;
+  height: auto;
+  max-height: none;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.workspace-layout .workspace-nav-item,
+.application-root .app-tab-row button {
+  border: 0;
+  min-height: 38px;
+  padding: 9px 11px;
+  font: 500 13px var(--font-body);
+  border-radius: 8px;
+  color: var(--muted);
+}
+.workspace-layout .workspace-nav-item.active,
+.application-root .app-tab-row button.active,
+.application-root .code-tree-item.active,
+.application-root .chat-list .conversation.active {
+  color: var(--action);
+  background: var(--tint);
+  box-shadow: none;
+}
+.launch,
+.participants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.launch button,
+.participant {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px;
+  color: var(--ink);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: white;
+  font: 500 16px var(--font-body);
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.launch svg {
+  width: 22px;
+  height: 22px;
+  color: var(--action);
+}
+.launch button:hover {
+  background: var(--paper-raised);
+  border-color: #92acf3;
+}
+.embedded-room .chat-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.application-root .chat-list,
+.application-root .code-tree {
+  background: var(--paper-raised);
+}
+.application-root .chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.application-root
+  :is(
+    .chat-main,
+    .messages,
+    .composer,
+    .code-main,
+    .code-bar,
+    .code-path,
+    .code-editor
+  ) {
+  background: white;
+  color: var(--ink);
+}
+.application-root .message .bubble {
+  padding: 12px 16px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-radius: 3px 14px 14px;
+  overflow-wrap: anywhere;
+}
+.application-root .message.mine .bubble {
+  background: var(--action);
+  color: white;
+  border-radius: 14px 3px 14px 14px;
+}
+.meeting {
+  margin: auto;
+  width: min(880px, 94vw);
+  max-height: 90dvh;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+.meeting::backdrop {
+  background: #23345344;
+  backdrop-filter: blur(6px);
+}
+.participants {
+  margin-top: 22px;
+}
+.participant {
+  flex-direction: column;
+  justify-content: center;
+  min-height: 220px;
+  background: var(--paper-raised);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.participant video {
+  display: block;
+  width: 100%;
+  max-height: 48vh;
+}
+.participant .avatar {
+  width: 72px;
+  height: 72px;
+  font-size: 22px;
+}
+.meeting .btn[aria-pressed="true"] {
+  color: var(--action);
+  background: var(--tint);
+}
+.auth-layout .auth-art {
+  background: linear-gradient(white 65%, #edf3ff);
+  border-right: 1px solid var(--line);
+  color: var(--ink);
+}
+.auth-layout .auth-art:before {
+  filter: grayscale(1);
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+}
+.auth-layout .auth-art:after {
+  background: linear-gradient(#fff, transparent);
+}
+.auth-layout .auth-art :is(.avera-logo, h1, h2, strong) {
+  color: var(--ink);
+}
+.auth-layout .auth-art :is(p, .auth-mural-foot, .auth-mural-blurb) {
+  color: var(--muted);
+}
+.auth-layout .auth-art h2::first-line,
+.auth-layout .auth-proof svg {
+  color: var(--action);
+}
+.auth-layout .auth-right,
+.auth-layout .auth-form {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+@media (max-width: 800px) {
+  .workspace-layout .workspace-nav-item {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .project-rows .card.project-card {
+    gap: 6px 9px;
+  }
+  .project-rows .project-card .card-foot {
+    display: none;
+  }
+  .project-rows .project-card .desc {
+    grid-column: 2/-1;
+  }
+  .launch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .launch button {
+    padding: 16px 10px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .overview-stats a {
+    font-size: 12px;
+  }
+  .meeting {
+    padding: 14px;
+  }
+}
+
+.editor-pane {
+  display: flex;
+  min-width: 0;
+  height: clamp(310px, 48dvh, 700px);
+}
+.editor-pane pre,
+.application-root .editor-pane .code-editor {
+  height: 100%;
+  min-height: 0;
+  padding: 18px 13px;
+  white-space: pre;
+  line-height: 24px;
+  font:
+    14px/24px var(--font-dm),
+    monospace;
+  resize: none;
+  border: 0;
+  margin: 0;
+  border-radius: 0;
+}
+.editor-pane pre {
+  overflow: hidden;
+  text-align: right;
+  background: var(--paper-raised);
+  color: var(--muted);
+}
+.application-root .editor-pane .code-editor {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.code-preview {
+  width: 100%;
+  height: 48dvh;
+  border: 0;
+}

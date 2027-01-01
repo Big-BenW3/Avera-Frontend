@@ -3,10 +3,10 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./prototype.css";
 import "./redesign.css";
+import "./studio.css";
 import { AppFrame } from "@/components/AppFrame";
 import { AveraProviders } from "@/lib/query";
 import { AuthProvider } from "@/lib/auth";
-import { ThemeProvider } from "@/lib/theme";
 import { Toaster } from "@/components/Toast";
 
 // Fonts are self-hosted from /public/fonts (woff2) so the production build has
@@ -14,33 +14,16 @@ import { Toaster } from "@/components/Toast";
 // loader is flaky under CI/offline and crashes the webpack build. Local fonts are
 // baked in at compile time and preloaded, which is also faster in production.
 
-// Body: Plus Jakarta Sans 400-700. Warm geometric sans for app copy and data.
-const jakarta = localFont({
+const geist = localFont({
   src: [
-    {
-      path: "../public/fonts/PlusJakartaSans-400-latin.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/PlusJakartaSans-500-latin.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/PlusJakartaSans-600-latin.woff2",
-      weight: "600",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/PlusJakartaSans-700-latin.woff2",
-      weight: "700",
-      style: "normal",
-    },
+    { path: "../public/fonts/Geist-400.ttf", weight: "400" },
+    { path: "../public/fonts/Geist-500.ttf", weight: "500" },
+    { path: "../public/fonts/Geist-600.ttf", weight: "600" },
+    { path: "../public/fonts/Geist-700.ttf", weight: "700" },
+    { path: "../public/fonts/Geist-800.ttf", weight: "800" },
   ],
   display: "swap",
   variable: "--font-jakarta",
-  preload: true,
 });
 
 // Display: Newsreader variable serif for page titles and marketing headlines.
@@ -87,29 +70,23 @@ export const metadata: Metadata = {
     "Spaces, live roadmaps, Git-integrated tasks, and real-time collaboration for technical teams.",
 };
 
-// Runs before first paint: stored choice wins, then the operating system
-// preference, then light. Must stay in step with lib/theme.tsx.
-const themeInit = `(function(){try{var t=localStorage.getItem('avera-theme');var d=document.documentElement;if(t==='light'||t==='dark'){d.dataset.theme=t;}else{d.dataset.theme=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}catch(e){document.documentElement.dataset.theme='light';}})();`;
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
+      data-theme="light"
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${newsreader.variable} ${dmMono.variable}`}
+      className={`${geist.variable} ${newsreader.variable} ${dmMono.variable}`}
     >
       <body>
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-        <ThemeProvider>
-          <AveraProviders>
-            <AuthProvider>
-              <AppFrame>{children}</AppFrame>
-            </AuthProvider>
-            <Toaster />
-          </AveraProviders>
-        </ThemeProvider>
+        <AveraProviders>
+          <AuthProvider>
+            <AppFrame>{children}</AppFrame>
+          </AuthProvider>
+          <Toaster />
+        </AveraProviders>
       </body>
     </html>
   );

@@ -13,7 +13,6 @@ import { api, ApiError } from "@/lib/api";
 import { useMe } from "@/lib/auth";
 import { ProductNav } from "@/components/ProductNav";
 import { FieldError } from "@/components/Modal";
-import ThemeToggle from "@/components/ThemeToggle";
 import { toast } from "@/components/Toast";
 const tabs = [
   ["general", "General"],
@@ -183,16 +182,6 @@ export default function SettingsPage() {
                     <User size={15} />
                     Edit profile
                   </Link>
-                </div>
-                <div className="setting">
-                  <div>
-                    <strong>Appearance</strong>
-                    <p>
-                      Choose light or dark. Your preference stays in sync across
-                      tabs.
-                    </p>
-                  </div>
-                  <ThemeToggle />
                 </div>
                 <div className="setting">
                   <div>

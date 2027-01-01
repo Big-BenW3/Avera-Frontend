@@ -5,7 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Bookmark,
-  Compass,
+  LayoutDashboard,
+  Video,
+  Code2,
+  Lightbulb,
   Inbox,
   Layers,
   Menu,
@@ -22,11 +25,14 @@ import { NotificationBell } from "./NotificationBell";
 import { AveraLogo } from "./AuthCard";
 import { toast } from "./Toast";
 const tabs = [
-  { href: "/discover", label: "Overview", icon: Compass },
-  { href: "/ideas", label: "Proposals", icon: Layers },
+  { href: "/discover", label: "Overview", icon: LayoutDashboard },
+  { href: "/spaces", label: "Projects", icon: Layers },
+  { href: "/ideas", label: "Proposals", icon: Lightbulb },
   { href: "/inbox", label: "Inbox", icon: Inbox },
+  { href: "/inbox?tab=calls", label: "Calls", icon: Video },
+  { href: "/spaces?tab=build", label: "Code", icon: Code2 },
   { href: "/saved", label: "Saved", icon: Bookmark },
-  { href: "/tutorials", label: "Tutorials", icon: BookOpen },
+  { href: "/tutorials", label: "Guides", icon: BookOpen },
 ];
 export function ProductNav() {
   const pathname = usePathname(),
@@ -74,8 +80,29 @@ export function ProductNav() {
       toast("Could not sign out. Please try again.", "error");
     }
   }
+  const [tab, setTab] = useState("");
+  useEffect(() => {
+    function sync() {
+      setTab(new URLSearchParams(location.search).get("tab") || "");
+      setOpen(false);
+    }
+    sync();
+    window.addEventListener("avera:tab", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("avera:tab", sync);
+    };
+  }, [pathname]);
+  const active = pathname.startsWith("/spaces")
+    ? tab === "build"
+      ? "/spaces?tab=build"
+      : "/spaces"
+    : pathname === "/inbox" && tab === "calls"
+      ? "/inbox?tab=calls"
+      : pathname;
   const label =
-    tabs.find((t) => pathname.startsWith(t.href))?.label ??
+    tabs.find((t) => t.href === active)?.label ??
     (pathname.startsWith("/spaces")
       ? "Projects"
       : pathname.startsWith("/settings")
@@ -112,9 +139,18 @@ export function ProductNav() {
           {tabs.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
+              onClick={() => {
+                setOpen(false);
+                setTab(href.split("tab=")[1] || "");
+              }}
               href={href}
-              className={`navlink${pathname.startsWith(href) ? " active" : ""}`}
-              aria-current={pathname.startsWith(href) ? "page" : undefined}
+              className={`navlink${active.startsWith(href.split("?")[0]) && (active === href || active.startsWith(href + "/")) ? " active" : ""}`}
+              aria-current={
+                active.startsWith(href.split("?")[0]) &&
+                (active === href || active.startsWith(href + "/"))
+                  ? "page"
+                  : undefined
+              }
             >
               <Icon size={18} />
               {label}
@@ -142,21 +178,7 @@ export function ProductNav() {
         {user && data?.items.length === 0 && (
           <p className="nav-project-empty">Your projects will appear here.</p>
         )}
-        <Link
-          className={`navlink${pathname === "/spaces" ? " active" : ""}`}
-          href="/spaces"
-        >
-          <Layers size={18} />
-          All projects
-        </Link>
         <div className="side-bottom">
-          <div className="side-note">
-            <strong>Built for your next release.</strong>
-            <p>Keep your team aligned from planning through production.</p>
-            <Link className="text-link" href="/spaces/create">
-              Create project <Plus size={14} />
-            </Link>
-          </div>
           <Link
             className={`navlink${pathname.startsWith("/settings") ? " active" : ""}`}
             href="/settings"
@@ -221,9 +243,12 @@ export function ProductNav() {
         </form>
         <div className="top-actions">
           {user && <NotificationBell />}
-          <Link className="btn primary" href="/spaces/create">
-            <Plus size={16} />
-            <span>Create project</span>
+          <Link
+            className="avatar"
+            aria-label="Account"
+            href={user ? "/profile" : "/login"}
+          >
+            {user?.displayName.slice(0, 2).toUpperCase() || "AV"}
           </Link>
         </div>
       </header>
